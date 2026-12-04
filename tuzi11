@@ -675,7 +675,7 @@ proxies:
   port: 3000
   username: zl5b47338-region-PK-sid-Wm8rWyCM-t-10
   password: gxbd3y4k
-- name: 巴基10
+- name: 巴基11
   type: socks5
   server: us.1024proxy.io
   port: 3000
@@ -766,7 +766,7 @@ proxy-groups:
 - 巴基7
 - 巴基8
 - 巴基9
-- 巴基10
+- 巴基11
 - name: Proxies
   type: select
   proxies:
