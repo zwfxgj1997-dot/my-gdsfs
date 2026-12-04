@@ -1,22 +1,47 @@
 mixed-port: 7890
-allow-lan: true
-bind-address: '*'
+allow-lan: false
+bind-address: 127.0.0.1
 geodata-mode: true
-
 geox-url:
   geoip: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat
   geosite: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat
   mmdb: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb
   asn: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb
-
 mode: rule
-log-level: info
+log-level: warning
 external-controller: 127.0.0.1:9090
-
-# ================= 节点列表 =================
+unified-delay: true
+keep-alive-interval: 360
+cfw-bypass:
+  - localhost
+  - 127.*
+  - 10.*
+  - 192.168.*
+  - <local>
+hosts:
+  mtalk.google.com: 108.177.125.188
+  tagss13.pro: 104.26.5.84
+  tagxx.vip: 103.135.249.37
+dns:
+  enable: true
+  listen: 127.0.0.1:5334
+  default-nameserver:
+    - 180.184.1.1
+    - 119.29.29.29
+    - 223.5.5.5
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  use-hosts: true
+  use-system-hosts: true
+  nameserver:
+    - https://223.6.6.6/dns-query
+    - https://doh.pub/dns-query
+  nameserver-policy:
+    '*.1024proxy.io':
+      - 223.5.5.5
+      - 119.29.29.29
 proxies:
-  # VLESS 高速节点
-  - name: "🇭🇰 HK Gomami 04 (1.5x)"
+  - name: 🇭🇰 HK Gomami 04 (1.5x)
     type: vless
     server: 103.73.220.158
     port: 443
@@ -29,8 +54,7 @@ proxies:
     reality-opts:
       public-key: yVoodbT4h4QAypxp7k7JxkFGa2VBa1p0H36DMhtZVxE
     client-fingerprint: safari
-
-  - name: "🇭🇰 HK Gomami 06 (1.5x)"
+  - name: 🇭🇰 HK Gomami 06 (1.5x)
     type: vless
     server: 141.11.77.150
     port: 443
@@ -43,8 +67,7 @@ proxies:
     reality-opts:
       public-key: JU6FYV5c4nw7S-nKJ4kxfT6sDaVVYT2wAA9Ktb0pzRI
     client-fingerprint: safari
-
-  - name: "🇭🇰 HK Gomami 07"
+  - name: 🇭🇰 HK Gomami 07
     type: vless
     server: 141.11.77.245
     port: 443
@@ -57,22 +80,7 @@ proxies:
     reality-opts:
       public-key: oTONC3Pp7O8XMqjY7AbkHjEuQXtpPD-IhZ0HhKV1Vyk
     client-fingerprint: safari
-
-  - name: "🇭🇰 HK ISIF 03"
-    type: vless
-    server: 131.143.242.138
-    port: 443
-    uuid: f502fece-f78c-4261-9f39-0873bc0002dd
-    flow: xtls-rprx-vision
-    network: tcp
-    tls: true
-    udp: true
-    servername: hkmiramartravel.com
-    reality-opts:
-      public-key: l93iEdeEjz5ZYJyVy5iAiMdQGLf0GbO2rVCJsGVk1FY
-    client-fingerprint: ios
-
-  - name: "🇯🇵 JP Gomami 05"
+  - name: 🇯🇵 JP Gomami 05
     type: vless
     server: 151.244.134.206
     port: 443
@@ -85,8 +93,7 @@ proxies:
     reality-opts:
       public-key: Yd69DdGaMPgdiwA4AyZLGDZxK36fSzEHOSm4tf-ZTWY
     client-fingerprint: safari
-
-  - name: "🇯🇵 JP Neburst 04"
+  - name: 🇯🇵 JP Neburst 04
     type: vless
     server: 23.129.140.113
     port: 443
@@ -99,8 +106,20 @@ proxies:
     reality-opts:
       public-key: 1cWawtvbaUzDdKx7B_XbCfsMfMJ8x2t7vv1YlPgGoAE
     client-fingerprint: safari
-
-  - name: "🇸🇬 SG Gomami 02"
+  - name: 🇯🇵 JP Neburst 05
+    type: vless
+    server: 23.129.140.144
+    port: 443
+    uuid: f502fece-f78c-4261-9f39-0873bc0002dd
+    flow: xtls-rprx-vision
+    network: tcp
+    tls: true
+    udp: true
+    servername: www.miraikan.jst.go.jp
+    reality-opts:
+      public-key: J78tYX4UWRwECagt90a8TGA90_Zw6ak-9Vo1no5I5yY
+    client-fingerprint: safari
+  - name: 🇸🇬 SG Gomami 02
     type: vless
     server: 103.26.8.29
     port: 443
@@ -113,8 +132,7 @@ proxies:
     reality-opts:
       public-key: wpZpk0oLuQYcBH9qMHNfk4-NwVSrqiJGz1zDt_3Fm2Y
     client-fingerprint: chrome
-
-  - name: "🇸🇬 SG Gomami 04"
+  - name: 🇸🇬 SG Gomami 04
     type: vless
     server: 103.26.8.76
     port: 443
@@ -127,8 +145,7 @@ proxies:
     reality-opts:
       public-key: YuTzT-_glzqtvHHvLRDyU9iGcjg5ieOT09vp614VPwU
     client-fingerprint: chrome
-
-  - name: "🇸🇬 SG Gomami 05"
+  - name: 🇸🇬 SG Gomami 05
     type: vless
     server: 103.26.8.103
     port: 443
@@ -141,8 +158,7 @@ proxies:
     reality-opts:
       public-key: 4KmOxHNjO4vZ59bph9CZgAEhZmJsBhUEfz6__opty1o
     client-fingerprint: safari
-
-  - name: "🇺🇸 US DMIT 02 (0.8x)"
+  - name: 🇺🇸 US DMIT 02 (0.8x)
     type: vless
     server: 154.26.182.35
     port: 443
@@ -155,10 +171,9 @@ proxies:
     reality-opts:
       public-key: jFhKdtDZraFYELaC61oUhORS7gshnv3JfUDk0xh7ND4
     client-fingerprint: chrome
-
-  - name: "🇺🇸 US DMIT 04 (0.8x)"
+  - name: 🇺🇸 US DMIT 04 (0.8x)
     type: vless
-    server: 154.26.184.247
+    server: 179.255.103.226
     port: 443
     uuid: f502fece-f78c-4261-9f39-0873bc0002dd
     flow: xtls-rprx-vision
@@ -169,95 +184,582 @@ proxies:
     reality-opts:
       public-key: eSIMr-32aezFgRUFEfqefs1GlejGrV02TLIowbnPTyA
     client-fingerprint: safari
-
-  # 尼日利亚 SOCKS5
-  - { name: '尼日1', server: 106.75.134.163, port: 800, type: socks5, username: e5265d18-149a832e-a76514, password: mobile-ng--- }
-  - { name: '尼日2', server: 106.75.134.163, port: 801, type: socks5, username: e5265d18-149a832e-4e06d3, password: mobile-ng--- }
-  - { name: '尼日3', server: 106.75.134.163, port: 802, type: socks5, username: e5265d18-149a832e-039ac7, password: mobile-ng--- }
-  - { name: '尼日4', server: 106.75.134.163, port: 803, type: socks5, username: e5265d18-149a832e-9c1589, password: mobile-ng--- }
-  - { name: '尼日5', server: 106.75.134.163, port: 804, type: socks5, username: e5265d18-149a832e-4bc91b, password: mobile-ng--- }
-  - { name: '尼日6', server: 106.75.134.163, port: 805, type: socks5, username: e5265d18-149a832e-f82480, password: mobile-ng--- }
-  - { name: '尼日7', server: 106.75.134.163, port: 806, type: socks5, username: e5265d18-149a832e-4e8f96, password: mobile-ng--- }
-  - { name: '尼日8', server: 106.75.134.163, port: 807, type: socks5, username: e5265d18-149a832e-62d985, password: mobile-ng--- }
-  - { name: '尼日9', server: 106.75.134.163, port: 1000, type: socks5, username: e5265d18-149a832e-dde261, password: wifi-ng-10-- }
-  - { name: '尼日10', server: 106.75.134.163, port: 1001, type: socks5, username: e5265d18-149a832e-f1a862, password: wifi-ng-10-- }
-  - { name: '尼日11', server: 106.75.134.163, port: 1002, type: socks5, username: e5265d18-149a832e-4f3be5, password: wifi-ng-10-- }
-  - { name: '尼日12', server: 106.75.134.163, port: 1003, type: socks5, username: e5265d18-149a832e-1b3401, password: wifi-ng-10-- }
-  - { name: '尼日13', server: hk.1024proxy.io, port: 3000, type: socks5, username: zl5b47338-region-NG-asn-AS29465-sid-ZGuWQANP-t-5, password: gxbd3y4k }
-  - { name: '尼日14', server: hk.1024proxy.io, port: 3000, type: socks5, username: zl5b47338-region-NG-asn-AS29465-sid-9e7XQF56-t-5, password: gxbd3y4k }
-  - { name: '尼日15', server: hk.1024proxy.io, port: 3000, type: socks5, username: zl5b47338-region-NG-asn-AS36920-sid-AExus59a-t-5, password: gxbd3y4k }
-
-  # 埃及 SOCKS5
-  - { name: '埃及1', server: 35.240.134.48, port: 800, type: socks5, username: e5265d18-149a832e-4b3acf, password: mobile-pk--- }
-  - { name: '埃及2', server: 35.240.134.48, port: 801, type: socks5, username: e5265d18-149a832e-4719af, password: mobile-pk--- }
-  - { name: '埃及3', server: 35.240.134.48, port: 802, type: socks5, username: e5265d18-149a832e-886d6d, password: mobile-pk--- }
-  - { name: '埃及4', server: 35.240.134.48, port: 803, type: socks5, username: e5265d18-149a832e-a2f571, password: mobile-pk--- }
-  - { name: '埃及5', server: 35.240.134.48, port: 804, type: socks5, username: e5265d18-149a832e-7cc44d, password: mobile-pk--- }
-  - { name: '埃及6', server: 35.240.134.48, port: 805, type: socks5, username: e5265d18-149a832e-707ad8, password: mobile-pk--- }
-  - { name: '埃及7', server: 35.240.134.48, port: 806, type: socks5, username: e5265d18-149a832e-dad22a, password: mobile-pk--- }
-  - { name: '埃及8', server: 35.240.134.48, port: 807, type: socks5, username: e5265d18-149a832e-d9ac64, password: mobile-pk--- }
-  - { name: '埃及9', server: 35.240.134.48, port: 808, type: socks5, username: e5265d18-149a832e-72b360, password: mobile-pk--- }
-  - { name: '埃及10', server: 35.240.134.48, port: 809, type: socks5, username: e5265d18-149a832e-d396de, password: mobile-pk--- }
-
-# 头像 SOCKS5
-  - { name: '头像1', server: gate.helodata.io, port: 7777, type: socks5, username: helo_ggf9aq_b34l4fuaxn-type-res-region-PK-session-v8m6at0l-sesstime-10-session-uutn3anw, password: eaaikp9vzu4ucumr }
-  - { name: '头像2', server: gate.helodata.io, port: 7777, type: socks5, username: helo_ggf9aq_b34l4fuaxn-type-res-region-PK-session-v8m6at0l-sesstime-10-session-d5ukzri4, password: eaaikp9vzu4ucumr }
-  - { name: '头像3', server: gate.helodata.io, port: 7777, type: socks5, username: helo_ggf9aq_b34l4fuaxn-type-res-region-PK-session-v8m6at0l-sesstime-10-session-i0quowom, password: eaaikp9vzu4ucumr }
-  - { name: '头像4', server: gate.helodata.io, port: 7777, type: socks5, username: helo_ggf9aq_b34l4fuaxn-type-res-region-PK-session-v8m6at0l-sesstime-10-session-l1h2bxm4, password: eaaikp9vzu4ucumr }
-  - { name: '头像5', server: gate.helodata.io, port: 7777, type: socks5, username: helo_ggf9aq_b34l4fuaxn-type-res-region-PK-session-v8m6at0l-sesstime-10-session-2fc1mo5d, password: eaaikp9vzu4ucumr }
-  - { name: '头像6', server: gate.helodata.io, port: 7777, type: socks5, username: helo_ggf9aq_b34l4fuaxn-type-res-region-PK-session-v8m6at0l-sesstime-10-session-sh7323zm, password: eaaikp9vzu4ucumr }
-  - { name: '头像7', server: gate.helodata.io, port: 7777, type: socks5, username: helo_ggf9aq_b34l4fuaxn-type-res-region-PK-session-v8m6at0l-sesstime-10-session-1lvh8f20, password: eaaikp9vzu4ucumr }
-  - { name: '头像8', server: gate.helodata.io, port: 7777, type: socks5, username: helo_ggf9aq_b34l4fuaxn-type-res-region-PK-session-v8m6at0l-sesstime-10-session-bl1pxqsw, password: eaaikp9vzu4ucumr }
-  - { name: '头像9', server: gate.helodata.io, port: 7777, type: socks5, username: helo_ggf9aq_b34l4fuaxn-type-res-region-PK-session-v8m6at0l-sesstime-10-session-yi45tl4c, password: eaaikp9vzu4ucumr }
-  - { name: '头像10', server: gate.helodata.io, port: 7777, type: socks5, username: helo_ggf9aq_b34l4fuaxn-type-res-region-PK-session-v8m6at0l-sesstime-10-session-2ogozon0, password: eaaikp9vzu4ucumr }
-
-
-  # 缅甸 SOCKS5
-  - { name: '缅甸1', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-MM-sessid-kmszjXc0-sessTime-15, password: dJIA8BM3 }
-  - { name: '缅甸2', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-MM-sessid-3uNCfzJE-sessTime-15, password: dJIA8BM3 }
-  - { name: '缅甸3', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-MM-sessid-lfMahCnS-sessTime-15, password: dJIA8BM3 }
-  - { name: '缅甸4', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-MM-sessid-cEGwQAjc-sessTime-15, password: dJIA8BM3 }
-  - { name: '缅甸5', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-MM-sessid-Wbh9u2rQ-sessTime-15, password: dJIA8BM3 }
-  - { name: '缅甸6', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-MM-sessid-kkUmAw1U-sessTime-15, password: dJIA8BM3 }
-  - { name: '缅甸7', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-MM-sessid-61Eqwe1c-sessTime-15, password: dJIA8BM3 }
-  - { name: '缅甸8', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-MM-sessid-pldGAIdp-sessTime-15, password: dJIA8BM3 }
-  - { name: '缅甸9', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-MM-sessid-86N7SMnE-sessTime-15, password: dJIA8BM3 }
-  - { name: '缅甸10', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-MM-sessid-0cOzuZkG-sessTime-15, password: dJIA8BM3 }
-
-  # 土耳其 SOCKS5
-  - { name: '土耳其1', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-TR-sessid-iGZoZ2y7-sessTime-15, password: dJIA8BM3 }
-  - { name: '土耳其2', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-TR-sessid-BZ4gLZLU-sessTime-15, password: dJIA8BM3 }
-  - { name: '土耳其3', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-TR-sessid-ecz15ucd-sessTime-15, password: dJIA8BM3 }
-  - { name: '土耳其4', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-TR-sessid-706EHOSq-sessTime-15, password: dJIA8BM3 }
-  - { name: '土耳其5', server: sg-iepl.com, port: 28656, type: socks5, username: 47353961-zone-custom-region-TR-sessid-CrAcKL7u-sessTime-15, password: dJIA8BM3 }
-  - { name: '土耳其6', server: sg-iepl.com, port: 33055, type: socks5, username: poiu4717, password: 9gHUDSv8OK_country-tr_session-nbKCLM9k }
-  - { name: '土耳其7', server: sg-iepl.com, port: 33055, type: socks5, username: poiu4717, password: 9gHUDSv8OK_country-tr_session-hpvID9LA }
-  - { name: '土耳其8', server: sg-iepl.com, port: 33055, type: socks5, username: poiu4717, password: 9gHUDSv8OK_country-tr_session-EQq86W7A }
-  - { name: '土耳其9', server: sg-iepl.com, port: 33055, type: socks5, username: poiu4717, password: 9gHUDSv8OK_country-tr_session-BKhJacZV }
-  - { name: '土耳其10', server: sg-iepl.com, port: 33055, type: socks5, username: poiu4717, password: 9gHUDSv8OK_country-tr_session-9WytzQkN }
-
-  # 菲律宾 SOCKS5
-  - { name: '菲律宾1', server: 106.75.152.119, port: 1000, type: socks5, username: e5265d18-149a832e-rand, password: wifi-ph-10-- }
-  - { name: '菲律宾2', server: 106.75.152.119, port: 1001, type: socks5, username: e5265d18-149a832e-rand, password: wifi-ph-10-- }
-  - { name: '菲律宾3', server: 106.75.152.119, port: 1002, type: socks5, username: e5265d18-149a832e-rand, password: wifi-ph-10-- }
-  - { name: '菲律宾4', server: 106.75.152.119, port: 1003, type: socks5, username: e5265d18-149a832e-rand, password: wifi-ph-10-- }
-  - { name: '菲律宾5', server: 106.75.152.119, port: 1004, type: socks5, username: e5265d18-149a832e-rand, password: wifi-ph-10-- }
-
-  # 玻利维亚 SOCKS5
-  - { name: '玻利维亚1', server: 106.75.152.119, port: 1000, type: socks5, username: e5265d18-149a832e-afbdc9, password: wifi-bo-10-- }
-  - { name: '玻利维亚2', server: 106.75.152.119, port: 1001, type: socks5, username: e5265d18-149a832e-b73da8, password: wifi-bo-10-- }
-  - { name: '玻利维亚3', server: 106.75.152.119, port: 1002, type: socks5, username: e5265d18-149a832e-8a95f2, password: wifi-bo-10-- }
-  - { name: '玻利维亚4', server: 106.75.152.119, port: 1003, type: socks5, username: e5265d18-149a832e-fef364, password: wifi-bo-10-- }
-  - { name: '玻利维亚5', server: 106.75.152.119, port: 1004, type: socks5, username: e5265d18-149a832e-995b12, password: wifi-bo-10-- }
-  - { name: '玻利维亚6', server: 106.75.152.119, port: 880, type: socks5, username: e5265d18-149a832e-f590a1, password: mobile-bo--- }
-  - { name: '玻利维亚7', server: 106.75.152.119, port: 881, type: socks5, username: e5265d18-149a832e-8f63f6, password: mobile-bo--- }
-  - { name: '玻利维亚8', server: 106.75.152.119, port: 882, type: socks5, username: e5265d18-149a832e-ffbef5, password: mobile-bo--- }
-  - { name: '玻利维亚9', server: 106.75.152.119, port: 883, type: socks5, username: e5265d18-149a832e-616bdb, password: mobile-bo--- }
-  - { name: '玻利维亚10', server: us.1024proxy.io, port: 3000, type: socks5, username:zl5b47338-region-BO-sid-dwxfkxm9-t-5, password: gxbd3y4k }
-
-# ================= 策略组 =================
+  - name: 尼日1
+    server: 106.75.134.163
+    port: 800
+    type: socks5
+    username: e5265d18-149a832e-a76514
+    password: mobile-ng---
+    udp: false
+  - name: 尼日2
+    server: 106.75.134.163
+    port: 801
+    type: socks5
+    username: e5265d18-149a832e-4e06d3
+    password: mobile-ng---
+    udp: false
+  - name: 尼日3
+    server: 106.75.134.163
+    port: 802
+    type: socks5
+    username: e5265d18-149a832e-039ac7
+    password: mobile-ng---
+    udp: false
+  - name: 尼日4
+    server: 106.75.134.163
+    port: 803
+    type: socks5
+    username: e5265d18-149a832e-9c1589
+    password: mobile-ng---
+    udp: false
+  - name: 尼日5
+    server: 106.75.134.163
+    port: 804
+    type: socks5
+    username: e5265d18-149a832e-4bc91b
+    password: mobile-ng---
+    udp: false
+  - name: 尼日6
+    server: 106.75.134.163
+    port: 805
+    type: socks5
+    username: e5265d18-149a832e-f82480
+    password: mobile-ng---
+    udp: false
+  - name: 尼日7
+    server: 106.75.134.163
+    port: 806
+    type: socks5
+    username: e5265d18-149a832e-4e8f96
+    password: mobile-ng---
+    udp: false
+  - name: 尼日8
+    server: 106.75.134.163
+    port: 807
+    type: socks5
+    username: e5265d18-149a832e-62d985
+    password: mobile-ng---
+    udp: false
+  - name: 尼日9
+    server: 106.75.134.163
+    port: 1000
+    type: socks5
+    username: e5265d18-149a832e-dde261
+    password: wifi-ng-10--
+    udp: false
+  - name: 尼日10
+    server: 106.75.134.163
+    port: 1001
+    type: socks5
+    username: e5265d18-149a832e-f1a862
+    password: wifi-ng-10--
+    udp: false
+  - name: 尼日11
+    server: 106.75.134.163
+    port: 1002
+    type: socks5
+    username: e5265d18-149a832e-4f3be5
+    password: wifi-ng-10--
+    udp: false
+  - name: 尼日12
+    server: 106.75.134.163
+    port: 1003
+    type: socks5
+    username: e5265d18-149a832e-1b3401
+    password: wifi-ng-10--
+    udp: false
+  - name: 尼日13
+    server: hk.1024proxy.io
+    port: 3000
+    type: http
+    username: zl5b47338-region-NG-sid-TyVKUSZN-t-5
+    password: gxbd3y4k
+    udp: false
+  - name: 尼日14
+    server: hk.1024proxy.io
+    port: 3000
+    type: http
+    username: zl5b47338-region-NG-sid-jfdgM9hk-t-5
+    password: gxbd3y4k
+    udp: false
+  - name: 尼日15
+    server: hk.1024proxy.io
+    port: 3000
+    type: http
+    username: zl5b47338-region-NG-sid-NNkJ6NAu-t-5
+    password: gxbd3y4k
+    udp: false
+  - name: 尼日16
+    server: hk.1024proxy.io
+    port: 3000
+    type: http
+    username: zl5b47338-region-NG-sid-dACpZvWJ-t-5
+    password: gxbd3y4k
+    udp: false
+  - name: 尼日17
+    server: hk.1024proxy.io
+    port: 3000
+    type: http
+    username: zl5b47338-region-NG-sid-ZwR7YX5P-t-5
+    password: gxbd3y4k
+    udp: false
+  - name: 尼日18
+    server: hk.1024proxy.io
+    port: 3000
+    type: http
+    username: zl5b47338-region-NG-sid-6HQ9tpLM-t-5
+    password: gxbd3y4k
+    udp: false
+  - name: 尼日19
+    server: hk.1024proxy.io
+    port: 3000
+    type: http
+    username: zl5b47338-region-NG-sid-VAZVM7aq-t-5
+    password: gxbd3y4k
+    udp: false
+  - name: 尼日20
+    server: hk.1024proxy.io
+    port: 3000
+    type: http
+    username: zl5b47338-region-NG-sid-ZA6gawVi-t-5
+    password: gxbd3y4k
+    udp: false
+  - name: 尼日21
+    server: hk.1024proxy.io
+    port: 3000
+    type: http
+    username: zl5b47338-region-NG-sid-1v5XAQ8c-t-5
+    password: gxbd3y4k
+    udp: false
+  - name: 尼日22
+    server: hk.1024proxy.io
+    port: 3000
+    type: http
+    username: zl5b47338-region-NG-sid-7a3FrD9X-t-5
+    password: gxbd3y4k
+    udp: false
+  - name: 尼日23
+    server: hk.1024proxy.io
+    port: 3000
+    type: http
+    username: zl5b47338-region-NG-sid-97sX7T1L-t-5
+    password: gxbd3y4k
+    udp: false
+  - name: 尼日24
+    server: hk.1024proxy.io
+    port: 3000
+    type: http
+    username: zl5b47338-region-NG-sid-AVj7VZrD-t-5
+    password: gxbd3y4k
+    udp: false
+  - name: 尼日25
+    server: hk.1024proxy.io
+    port: 3000
+    type: http
+    username: zl5b47338-region-NG-sid-nQVvD7h4-t-5
+    password: gxbd3y4k
+    udp: false
+  - name: 埃及1
+    server: 106.75.152.119
+    port: 880
+    type: socks5
+    username: e5265d18-149a832e-16f296
+    password: mobile-pk--islamabad-
+  - name: 埃及2
+    server: 106.75.152.119
+    port: 881
+    type: socks5
+    username: e5265d18-149a832e-973aeb
+    password: mobile-pk---
+  - name: 埃及3
+    server: 106.75.152.119
+    port: 882
+    type: socks5
+    username: e5265d18-149a832e-2457fc
+    password: mobile-pk---
+  - name: 埃及4
+    server: 106.75.152.119
+    port: 883
+    type: socks5
+    username: e5265d18-149a832e-61b8b3
+    password: mobile-pk---
+  - name: 埃及5
+    server: 106.75.152.119
+    port: 884
+    type: socks5
+    username: e5265d18-149a832e-00c699
+    password: mobile-pk---
+  - name: 埃及6
+    server: 106.75.152.119
+    port: 885
+    type: socks5
+    username: e5265d18-149a832e-423168
+    password: mobile-pk---
+  - name: 埃及7
+    server: 106.75.152.119
+    port: 1000
+    type: socks5
+    username: e5265d18-149a832e-rand
+    password: wifi-pk---
+  - name: 埃及8
+    server: 106.75.152.119
+    port: 1001
+    type: socks5
+    username: e5265d18-149a832e-rand
+    password: wifi-pk---
+  - name: 埃及9
+    server: 106.75.152.119
+    port: 1002
+    type: socks5
+    username: e5265d18-149a832e-rand
+    password: wifi-pk---
+  - name: 埃及10
+    server: 106.75.152.119
+    port: 1003
+    type: socks5
+    username: e5265d18-149a832e-rand
+    password: wifi-pk---
+  - name: 缅甸1
+    server: prem.country.iprocket.io
+    port: 9595
+    type: socks5
+    username: com14049369-res-PK-Lsid-967943185
+    password: Htp9xuwt28o95A5
+  - name: 缅甸2
+    server: prem.country.iprocket.io
+    port: 9595
+    type: socks5
+    username: com14049369-res-PK-Lsid-873221264
+    password: Htp9xuwt28o95A5
+  - name: 缅甸3
+    server: prem.country.iprocket.io
+    port: 9595
+    type: socks5
+    username: com14049369-res-PK-Lsid-903212646
+    password: Htp9xuwt28o95A5
+  - name: 缅甸4
+    server: prem.country.iprocket.io
+    port: 9595
+    type: socks5
+    username: com14049369-res-PK-Lsid-892167670
+    password: Htp9xuwt28o95A5
+  - name: 缅甸5
+    server: prem.country.iprocket.io
+    port: 9595
+    type: socks5
+    username: com14049369-res-PK-Lsid-869201267
+    password: Htp9xuwt28o95A5
+  - name: 缅甸6
+    server: sg-iepl.com
+    port: 28656
+    type: socks5
+    username: 47353961-zone-custom-region-MM-sessid-kkUmAw1U-sessTime-15
+    password: dJIA8BM3
+  - name: 缅甸7
+    server: sg-iepl.com
+    port: 28656
+    type: socks5
+    username: 47353961-zone-custom-region-MM-sessid-61Eqwe1c-sessTime-15
+    password: dJIA8BM3
+  - name: 缅甸8
+    server: sg-iepl.com
+    port: 28656
+    type: socks5
+    username: 47353961-zone-custom-region-MM-sessid-pldGAIdp-sessTime-15
+    password: dJIA8BM3
+  - name: 缅甸9
+    server: sg-iepl.com
+    port: 28656
+    type: socks5
+    username: 47353961-zone-custom-region-MM-sessid-86N7SMnE-sessTime-15
+    password: dJIA8BM3
+  - name: 缅甸10
+    server: sg-iepl.com
+    port: 28656
+    type: socks5
+    username: 47353961-zone-custom-region-MM-sessid-0cOzuZkG-sessTime-15
+    password: dJIA8BM3
+  - name: 头像1
+    server: us.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-A1npzVJe-t-5
+    password: gxbd3y4k
+    dialer-proxy: 🇭🇰 HK Gomami 04 (1.5x)
+  - name: 头像2
+    server: us.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-MrFEpT56-t-5
+    password: gxbd3y4k
+    dialer-proxy: 🇭🇰 HK Gomami 04 (1.5x)
+  - name: 头像3
+    server: us.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-Cc6vhCnn-t-5
+    password: gxbd3y4k
+    dialer-proxy: 🇭🇰 HK Gomami 06 (1.5x)
+  - name: 头像4
+    server: us.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-hYSnvenY-t-5
+    password: gxbd3y4k
+    dialer-proxy: 🇭🇰 HK Gomami 06 (1.5x)
+  - name: 头像5
+    server: us.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-Mt33EgSw-t-5
+    password: gxbd3y4k
+    dialer-proxy: 🇭🇰 HK Gomami 07
+  - name: 头像6
+    server: us.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-M43egCiM-t-5
+    password: gxbd3y4k
+    dialer-proxy: 🇭🇰 HK Gomami 07
+  - name: 头像7
+    server: us.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-wGMtLJ4U-t-5
+    password: gxbd3y4k
+    dialer-proxy: 🇭🇰 HK Gomami 04 (1.5x)
+  - name: 头像8
+    server: us.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-8fcNFiXK-t-5
+    password: gxbd3y4k
+    dialer-proxy: 🇭🇰 HK Gomami 06 (1.5x)
+  - name: 头像9
+    server: us.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-6UTPBe5V-t-5
+    password: gxbd3y4k
+    dialer-proxy: 🇭🇰 HK Gomami 07
+  - name: 头像10
+    server: us.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-Z2Cjtn3m-t-5
+    password: gxbd3y4k
+    dialer-proxy: 🇭🇰 HK Gomami 04 (1.5x)
+  - name: 土耳其1
+    server: hk.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-RDb42Wbu-t-5
+    password: gxbd3y4k
+  - name: 土耳其2
+    server: hk.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-acrxe3Kz-t-10
+    password: gxbd3y4k
+  - name: 土耳其3
+    server: hk.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-GTh5f659-t-10
+    password: gxbd3y4k
+  - name: 土耳其4
+    server: hk.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-1b1H1CQL-t-10
+    password: gxbd3y4k
+  - name: 土耳其5
+    server: hk.1024proxy.io
+    port: 3000
+    type: socks5
+    username: zl5b47338-region-PK-sid-ZgnC5ikq-t-10
+    password: gxbd3y4k
+  - name: 土耳其6
+    server: prem.country.iprocket.io
+    port: 9595
+    type: socks5
+    username: P7I2lwT2Oynjs7TB
+    password: T41qODqSPUPqxwr2_country-eg_session-VjkwjNQf_lifetime-15m_streaming-1
+  - name: 土耳其7
+    server: prem.country.iprocket.io
+    port: 9595
+    type: socks5
+    username: P7I2lwT2Oynjs7TB
+    password: T41qODqSPUPqxwr2_country-eg_session-r0vZlo08_lifetime-15m_streaming-1
+  - name: 土耳其8
+    server: prem.country.iprocket.io
+    port: 9595
+    type: socks5
+    username: P7I2lwT2Oynjs7TB
+    password: T41qODqSPUPqxwr2_country-eg_session-MbEEC1f6_lifetime-15m_streaming-1
+  - name: 土耳其9
+    server: prem.country.iprocket.io
+    port: 9595
+    type: socks5
+    username: P7I2lwT2Oynjs7TB
+    password: T41qODqSPUPqxwr2_country-eg_session-XpoBRMZB_lifetime-15m_streaming-1
+  - name: 土耳其10
+    server: prem.country.iprocket.io
+    port: 9595
+    type: socks5
+    username: P7I2lwT2Oynjs7TB
+    password: T41qODqSPUPqxwr2_country-eg_session-eJa4ZR4x_lifetime-15m_streaming-1
+  - name: 菲律宾1
+    server: 106.75.152.119
+    port: 880
+    type: socks5
+    username: e5265d18-149a832e-706ae9
+    password: mobile-ph---
+  - name: 菲律宾2
+    server: 106.75.152.119
+    port: 881
+    type: socks5
+    username: e5265d18-149a832e-9a2c3f
+    password: mobile-ph---
+  - name: 菲律宾3
+    server: 106.75.152.119
+    port: 882
+    type: socks5
+    username: e5265d18-149a832e-2f7838
+    password: mobile-ph---
+  - name: 菲律宾4
+    server: 106.75.152.119
+    port: 883
+    type: socks5
+    username: e5265d18-149a832e-143b71
+    password: mobile-ph---
+  - name: 菲律宾5
+    server: 106.75.152.119
+    port: 884
+    type: socks5
+    username: e5265d18-149a832e-d4f84d
+    password: mobile-ph---
+  - name: 玻利维亚1
+    server: 106.75.152.119
+    port: 1000
+    type: socks5
+    username: e5265d18-149a832e-67f39a
+    password: wifi-bo-10--
+  - name: 玻利维亚2
+    server: 106.75.152.119
+    port: 1001
+    type: socks5
+    username: e5265d18-149a832e-4f9afc
+    password: wifi-bo-10--
+  - name: 玻利维亚3
+    server: 106.75.152.119
+    port: 1002
+    type: socks5
+    username: e5265d18-149a832e-442331
+    password: wifi-bo-10--
+  - name: 玻利维亚4
+    server: 106.75.152.119
+    port: 1003
+    type: socks5
+    username: e5265d18-149a832e-4f779
+    password: wifi-bo-10--
+  - name: 玻利维亚5
+    server: 106.75.152.119
+    port: 1004
+    type: socks5
+    username: e5265d18-149a832e-db249d
+    password: wifi-bo-10--
+  - name: 玻利维亚6
+    server: 106.75.152.119
+    port: 880
+    type: socks5
+    username: e5265d18-149a832e-626347
+    password: mobile-bo---
+  - name: 玻利维亚7
+    server: 106.75.152.119
+    port: 881
+    type: socks5
+    username: e5265d18-149a832e-336a20
+    password: mobile-bo---
+  - name: 玻利维亚8
+    server: 106.75.152.119
+    port: 882
+    type: socks5
+    username: e5265d18-149a832e-bf83bb
+    password: mobile-bo---
+  - name: 玻利维亚9
+    server: 106.75.152.119
+    port: 883
+    type: socks5
+    username: e5265d18-149a832e-7e72f1
+    password: mobile-bo---
+  - name: 玻利维亚10
+    server: 106.75.152.119
+    port: 884
+    type: socks5
+    username: e5265d18-149a832e-6db0dc
+    password: mobile-bo---
+  - name: 巴基斯坦1
+    server: 35.240.134.48
+    port: 800
+    type: socks5
+    username: e5265d18-149a832e-169b2d
+    password: mobile-pk---
+  - name: 巴基斯坦2
+    server: 35.240.134.48
+    port: 801
+    type: socks5
+    username: e5265d18-149a832e-d0d346
+    password: mobile-pk---
+  - name: 巴基斯坦3
+    server: 35.240.134.48
+    port: 802
+    type: socks5
+    username: e5265d18-149a832e-57edc2
+    password: mobile-pk---
+  - name: 巴基斯坦4
+    server: 35.240.134.48
+    port: 803
+    type: socks5
+    username: e5265d18-149a832e-500bbf
+    password: mobile-pk---
+  - name: 巴基斯坦5
+    server: 35.240.134.48
+    port: 804
+    type: socks5
+    username: e5265d18-149a832e-d5b6c0
+    password: mobile-pk---
+  - name: 巴基斯坦6
+    server: 35.197.137.48
+    port: 800
+    type: socks5
+    username: e5265d18-149a832e-7fa2e1
+    password: wifi-pk-10--
+  - name: 巴基斯坦7
+    server: 35.197.137.48
+    port: 801
+    type: socks5
+    username: e5265d18-149a832e-fe60b7
+    password: wifi-pk-10--
+  - name: 巴基斯坦8
+    server: 35.197.137.48
+    port: 802
+    type: socks5
+    username: e5265d18-149a832e-d999c1
+    password: wifi-pk-10--
+  - name: 巴基斯坦9
+    server: 35.197.137.48
+    port: 803
+    type: socks5
+    username: e5265d18-149a832e-e8f92a
+    password: wifi-pk-10--
+  - name: 巴基斯坦10
+    server: 35.197.137.48
+    port: 804
+    type: socks5
+    username: e5265d18-149a832e-92b0c3
+    password: wifi-pk-10--
 proxy-groups:
-  # 低价内购专用组（手动选择内购区住宅 IP）
   - name: Googleplay
     type: select
     proxies:
@@ -276,6 +778,16 @@ proxy-groups:
       - 尼日13
       - 尼日14
       - 尼日15
+      - 尼日16
+      - 尼日17
+      - 尼日18
+      - 尼日19
+      - 尼日20
+      - 尼日21
+      - 尼日22
+      - 尼日23
+      - 尼日24
+      - 尼日25
       - 埃及1
       - 埃及2
       - 埃及3
@@ -286,16 +798,6 @@ proxy-groups:
       - 埃及8
       - 埃及9
       - 埃及10
-      - 头像1
-      - 头像2
-      - 头像3
-      - 头像4
-      - 头像5
-      - 头像6
-      - 头像7
-      - 头像8
-      - 头像9
-      - 头像10
       - 缅甸1
       - 缅甸2
       - 缅甸3
@@ -306,6 +808,16 @@ proxy-groups:
       - 缅甸8
       - 缅甸9
       - 缅甸10
+      - 头像1
+      - 头像2
+      - 头像3
+      - 头像4
+      - 头像5
+      - 头像6
+      - 头像7
+      - 头像8
+      - 头像9
+      - 头像10
       - 土耳其1
       - 土耳其2
       - 土耳其3
@@ -331,55 +843,51 @@ proxy-groups:
       - 玻利维亚8
       - 玻利维亚9
       - 玻利维亚10
-      - Proxies # 允许跳回普通高速节点
-
-  # 普通网页、日常代理组（已修正为真实的节点名称）
+      - 巴基斯坦1
+      - 巴基斯坦2
+      - 巴基斯坦3
+      - 巴基斯坦4
+      - 巴基斯坦5
+      - 巴基斯坦6
+      - 巴基斯坦7
+      - 巴基斯坦8
+      - 巴基斯坦9
+      - 巴基斯坦10
+      - Proxies
   - name: Proxies
     type: select
     proxies:
-      - "🇭🇰 HK Gomami 04 (1.5x)"
-      - "🇭🇰 HK Gomami 06 (1.5x)"
-      - "🇭🇰 HK Gomami 07"
-      - "🇭🇰 HK ISIF 03"
-      - "🇯🇵 JP Gomami 05"
-      - "🇯🇵 JP Neburst 04"
-      - "🇸🇬 SG Gomami 02"
-      - "🇸🇬 SG Gomami 04"
-      - "🇸🇬 SG Gomami 05"
-      - "🇺🇸 US DMIT 02 (0.8x)"
-      - "🇺🇸 US DMIT 04 (0.8x)"
+      - 🇭🇰 HK Gomami 04 (1.5x)
+      - 🇭🇰 HK Gomami 06 (1.5x)
+      - 🇭🇰 HK Gomami 07
+      - 🇯🇵 JP Gomami 05
+      - 🇯🇵 JP Neburst 04
+      - 🇯🇵 JP Neburst 05
+      - 🇸🇬 SG Gomami 02
+      - 🇸🇬 SG Gomami 04
+      - 🇸🇬 SG Gomami 05
+      - 🇺🇸 US DMIT 02 (0.8x)
+      - 🇺🇸 US DMIT 04 (0.8x)
       - DIRECT
-
-# ================= 分流规则 =================
 rules:
   - DOMAIN-SUFFIX,dequgames.com,Proxies
   - DOMAIN-SUFFIX,ook.dequgames.com,Proxies
   - DOMAIN-KEYWORD,orderofkings,Proxies
   - PROCESS-NAME,com.dequ.m3dw2,Proxies
-  # Google Play 核心服务及内购切区域名
   - DOMAIN-SUFFIX,play.google.com,Googleplay
   - DOMAIN,play-fe.googleapis.com,Googleplay
   - DOMAIN-SUFFIX,googleapis.com,Googleplay
   - DOMAIN-SUFFIX,googleusercontent.com,Googleplay
   - DOMAIN-SUFFIX,gstatic.com,Googleplay
-
-
-  # IP 归属地检测工具（用低价区节点看 IP 确定是否切区成功）
   - DOMAIN-SUFFIX,ipapi.co,Googleplay
   - DOMAIN-SUFFIX,ip-api.com,Googleplay
   - DOMAIN-SUFFIX,api.ip.sb,Googleplay
   - DOMAIN-SUFFIX,ipinfo.io,Googleplay
-
-  # 日常普通代理分流
   - DOMAIN-KEYWORD,game,Proxies
   - DOMAIN-KEYWORD,googlevideo,Proxies
   - DOMAIN-KEYWORD,github,Proxies
   - DOMAIN-SUFFIX,github.com,Proxies
-
-  # 中国大陆直连规则
   - DOMAIN-KEYWORD,cn,DIRECT
   - DOMAIN-SUFFIX,baidu.com,DIRECT
   - GEOIP,CN,DIRECT
-
-  # 兜底规则（未匹配的默认走 Proxies 组）
   - MATCH,Proxies
