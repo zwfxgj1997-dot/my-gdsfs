@@ -899,6 +899,76 @@ proxies:
   username: zl5b47338-region-PK-sid-huVL3AVg-t-10
   password: gxbd3y4k
   udp: false
+- name: 巴基斯坦31
+  type: socks5
+  server: hk.1024proxy.io
+  port: 3000
+  username: zl5b47338-region-PK-sid-W65ZeJS3-t-10
+  password: gxbd3y4k
+  udp: false
+- name: 巴基斯坦32
+  type: socks5
+  server: hk.1024proxy.io
+  port: 3000
+  username: zl5b47338-region-PK-sid-RTV73QGq-t-10
+  password: gxbd3y4k
+  udp: false
+- name: 巴基斯坦33
+  type: socks5
+  server: hk.1024proxy.io
+  port: 3000
+  username: zl5b47338-region-PK-sid-fxn2xGbZ-t-10
+  password: gxbd3y4k
+  udp: false
+- name: 巴基斯坦34
+  type: socks5
+  server: hk.1024proxy.io
+  port: 3000
+  username: zl5b47338-region-PK-sid-54EPuNce-t-10
+  password: gxbd3y4k
+  udp: false
+- name: 巴基斯坦35
+  type: socks5
+  server: hk.1024proxy.io
+  port: 3000
+  username: zl5b47338-region-PK-sid-bBXkYTF2-t-10
+  password: gxbd3y4k
+  udp: false
+- name: 巴基斯坦36
+  type: socks5
+  server: hk.1024proxy.io
+  port: 3000
+  username: zl5b47338-region-PK-sid-G78pKy3z-t-10
+  password: gxbd3y4k
+  udp: false
+- name: 巴基斯坦37
+  type: socks5
+  server: hk.1024proxy.io
+  port: 3000
+  username: zl5b47338-region-PK-sid-atdFFmES-t-10
+  password: gxbd3y4k
+  udp: false
+- name: 巴基斯坦38
+  type: socks5
+  server: hk.1024proxy.io
+  port: 3000
+  username: zl5b47338-region-PK-sid-GnkmKxB8-t-10
+  password: gxbd3y4k
+  udp: false
+- name: 巴基斯坦39
+  type: socks5
+  server: hk.1024proxy.io
+  port: 3000
+  username: zl5b47338-region-PK-sid-sDUxgy7a-t-10
+  password: gxbd3y4k
+  udp: false
+- name: 巴基斯坦40
+  type: socks5
+  server: hk.1024proxy.io
+  port: 3000
+  username: zl5b47338-region-PK-sid-BMedVQU9-t-10
+  password: gxbd3y4k
+  udp: false
 proxy-groups:
 - name: Googleplay
   type: select
@@ -1014,6 +1084,16 @@ proxy-groups:
   - 巴基斯坦28
   - 巴基斯坦29
   - 巴基斯坦30
+  - 巴基斯坦31
+  - 巴基斯坦32
+  - 巴基斯坦33
+  - 巴基斯坦34
+  - 巴基斯坦35
+  - 巴基斯坦36
+  - 巴基斯坦37
+  - 巴基斯坦38
+  - 巴基斯坦39
+  - 巴基斯坦40
 - name: Proxies
   type: select
   proxies:
