@@ -969,6 +969,41 @@ proxies:
   username: zl5b47338-region-PK-sid-BMedVQU9-t-10
   password: gxbd3y4k
   udp: false
+- name: 巴基斯坦41
+  type: socks5
+  server: gate-hk.vmoscloud.com
+  port: 1000
+  username: 8024836-5da415235c-PK-session-15768144-life-15m
+  password: 69cc889723
+  udp: false
+- name: 巴基斯坦42
+  type: socks5
+  server: gate-hk.vmoscloud.com
+  port: 1000
+  username: 8024836-5da415235c-PK-session-26748337-life-15m
+  password: 69cc889723
+  udp: false
+- name: 巴基斯坦43
+  type: socks5
+  server: gate-hk.vmoscloud.com
+  port: 1000
+  username: 8024836-5da415235c-PK-session-50556759-life-15m
+  password: 69cc889723
+  udp: false
+- name: 巴基斯坦44
+  type: socks5
+  server: gate-hk.vmoscloud.com
+  port: 1000
+  username: 8024836-5da415235c-PK-session-25368634-life-15m
+  password: 69cc889723
+  udp: false
+- name: 巴基斯坦45
+  type: socks5
+  server: gate-hk.vmoscloud.com
+  port: 1000
+  username: 8024836-5da415235c-PK-session-90166200-life-15m
+  password: 69cc889723
+  udp: false
 proxy-groups:
 - name: Googleplay
   type: select
@@ -1094,6 +1129,11 @@ proxy-groups:
   - 巴基斯坦38
   - 巴基斯坦39
   - 巴基斯坦40
+  - 巴基斯坦41
+  - 巴基斯坦42
+  - 巴基斯坦43
+  - 巴基斯坦44
+  - 巴基斯坦45
 - name: Proxies
   type: select
   proxies:
