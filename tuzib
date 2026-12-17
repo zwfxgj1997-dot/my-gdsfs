@@ -1109,6 +1109,76 @@ proxies:
   username: e5265d18-149a832e-3fdc33
   password: mobile-pk---
   udp: false
+- name: 巴基斯坦61
+  type: socks5
+  server: 106.75.134.163
+  port: 1000
+  username: e5265d18-149a832e-4d9c4a
+  password: wifi-pk-10--
+  udp: false
+- name: 巴基斯坦62
+  type: socks5
+  server: 106.75.134.163
+  port: 1001
+  username: e5265d18-149a832e-b4f9db
+  password: wifi-pk-10--
+  udp: false
+- name: 巴基斯坦63
+  type: socks5
+  server: 106.75.134.163
+  port: 1002
+  username: e5265d18-149a832e-07b4be
+  password: wifi-pk-10--
+  udp: false
+- name: 巴基斯坦64
+  type: socks5
+  server: 106.75.134.163
+  port: 1003
+  username: e5265d18-149a832e-21da84
+  password: wifi-pk-10--
+  udp: false
+- name: 巴基斯坦65
+  type: socks5
+  server: 106.75.134.163
+  port: 1004
+  username: e5265d18-149a832e-8b9869
+  password: wifi-pk-10--
+  udp: false
+- name: 巴基斯坦66
+  type: socks5
+  server: 106.75.134.163
+  port: 800
+  username: e5265d18-149a832e-cf46ce
+  password: mobile-pk---
+  udp: false
+- name: 巴基斯坦67
+  type: socks5
+  server: 106.75.134.163
+  port: 801
+  username: e5265d18-149a832e-3b1c3c
+  password: mobile-pk---
+  udp: false
+- name: 巴基斯坦68
+  type: socks5
+  server: 106.75.134.163
+  port: 802
+  username: e5265d18-149a832e-4d9709
+  password: mobile-pk---
+  udp: false
+- name: 巴基斯坦69
+  type: socks5
+  server: 106.75.134.163
+  port: 803
+  username: e5265d18-149a832e-43a007
+  password: mobile-pk---
+  udp: false
+- name: 巴基斯坦70
+  type: socks5
+  server: 106.75.134.163
+  port: 804
+  username: e5265d18-149a832e-422ebe
+  password: mobile-pk---
+  udp: false
 proxy-groups:
 - name: Googleplay
   type: select
@@ -1254,6 +1324,16 @@ proxy-groups:
   - 巴基斯坦58
   - 巴基斯坦59
   - 巴基斯坦60
+  - 巴基斯坦61
+  - 巴基斯坦62
+  - 巴基斯坦63
+  - 巴基斯坦64
+  - 巴基斯坦65
+  - 巴基斯坦66
+  - 巴基斯坦67
+  - 巴基斯坦68
+  - 巴基斯坦69
+  - 巴基斯坦70
 - name: Proxies
   type: select
   proxies:
