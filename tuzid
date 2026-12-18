@@ -773,132 +773,38 @@ proxy-groups:
   - 香港01
 
 rules:
+  # 游戏与主节点
+  - DOMAIN-SUFFIX,dequgames.com,Proxies
+  - DOMAIN-SUFFIX,ook.dequgames.com,Proxies
+  - DOMAIN-KEYWORD,orderofkings,Proxies
+  - PROCESS-NAME,com.dequ.m3dw2,Proxies
+  # 支付 / Google Play 相关 -> Googleplay（干净网络，用于支付）
   - DOMAIN-SUFFIX,payments.google.com,Googleplay
   - DOMAIN-SUFFIX,pay.google.com,Googleplay
   - DOMAIN-SUFFIX,play.google.com,Googleplay
+  - DOMAIN,play-fe.googleapis.com,Googleplay
+  - DOMAIN-SUFFIX,play.googleapis.com,Googleplay
   - DOMAIN-SUFFIX,android.clients.google.com,Googleplay
   - DOMAIN-SUFFIX,googleapis.com,Googleplay
   - DOMAIN-SUFFIX,googleusercontent.com,Googleplay
   - DOMAIN-SUFFIX,gstatic.com,Googleplay
-  - DOMAIN-SUFFIX,google.com,Googleplay
-  - DOMAIN-SUFFIX,google.cn,Googleplay
-  - DOMAIN-SUFFIX,google.co,Googleplay
-  - DOMAIN-SUFFIX,google.com.hk,Googleplay
-  - DOMAIN-SUFFIX,gvt0.com,Googleplay
-  - DOMAIN-SUFFIX,gvt6.com,Googleplay
-  - DOMAIN-SUFFIX,gvt7.com,Googleplay
-  - DOMAIN-SUFFIX,clients.google.com,Googleplay
-  - DOMAIN-SUFFIX,clients1.google.com,Googleplay
-  - DOMAIN-SUFFIX,clients2.google.com,Googleplay
-  - DOMAIN-SUFFIX,clients4.google.com,Googleplay
-  - DOMAIN-SUFFIX,clients5.google.com,Googleplay
-  - DOMAIN-SUFFIX,clients6.google.com,Googleplay
-  - DOMAIN-SUFFIX,clients7.google.com,Googleplay
-  - DOMAIN-SUFFIX,google-analytics.com,Googleplay
-  - DOMAIN-SUFFIX,googletagmanager.com,Googleplay
-  - DOMAIN-SUFFIX,googlesyndication.com,Googleplay
-  - DOMAIN-SUFFIX,googleservices.com,Googleplay
-  - DOMAIN-SUFFIX,googleapis.cn,Googleplay
-  - DOMAIN-SUFFIX,services.googleapis.cn,Googleplay
-  - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,Googleplay
-  - DOMAIN-SUFFIX,android.com,Googleplay
-  - DOMAIN-SUFFIX,gmail.com,Googleplay
   - DOMAIN-SUFFIX,accounts.google.com,Googleplay
-  - DOMAIN-SUFFIX,googleplex.com,Googleplay
-  - DOMAIN-SUFFIX,1e100.net,Googleplay
-  - DOMAIN-SUFFIX,ua.google.com,Googleplay
-  - DOMAIN-SUFFIX,withgoogle.com,Googleplay
-  - DOMAIN-SUFFIX,g.co,Googleplay
-  - DOMAIN-SUFFIX,youtu.be,Googleplay
-  - DOMAIN-SUFFIX,googleblog.com,Googleplay
-  - DOMAIN-SUFFIX,play-lh.googleusercontent.com,Googleplay
-  - DOMAIN-SUFFIX,play.googleapis.com,Googleplay
-  - DOMAIN-SUFFIX,fonts.googleapis.com,Googleplay
-  - DOMAIN-SUFFIX,firebase.com,Googleplay
-  - DOMAIN-SUFFIX,firebaseio.com,Googleplay
-  - DOMAIN-SUFFIX,crashlytics.com,Googleplay
-  - DOMAIN,play-fe.googleapis.com,Googleplay
-  - DOMAIN,dl.google.com,Googleplay
-  - DOMAIN,dl-ssl.google.com,Googleplay
-  - DOMAIN,goto.google.com,Googleplay
-  - DOMAIN-KEYWORD,google,Googleplay
-  - DOMAIN-KEYWORD,googleapis,Googleplay
-  - DOMAIN-KEYWORD,gstatic,Googleplay
-  - DOMAIN-KEYWORD,ggpht,Googleplay
-  - DOMAIN-KEYWORD,gvt,Googleplay
-  - DOMAIN-KEYWORD,android.clients,Googleplay
-  - DOMAIN-KEYWORD,googleplay,Googleplay
-  - DOMAIN-KEYWORD,googleusercontent,Googleplay
-  - DOMAIN-KEYWORD,googlevideo,Googleplay
-  - DOMAIN-KEYWORD,youtube,Googleplay
-  - DOMAIN-KEYWORD,gmail,Googleplay
-  - DOMAIN-KEYWORD,g-services,Googleplay
+  - DOMAIN-SUFFIX,myaccount.google.com,Googleplay
+  - DOMAIN,www.google.com,Googleplay
+  - DOMAIN,google.com,Googleplay
+  # IP 检测工具（确认出口归属地）
   - DOMAIN-SUFFIX,ipapi.co,Googleplay
   - DOMAIN-SUFFIX,ip-api.com,Googleplay
   - DOMAIN-SUFFIX,api.ip.sb,Googleplay
   - DOMAIN-SUFFIX,ipinfo.io,Googleplay
-  - IP-CIDR,8.8.8.8/32,Googleplay,no-resolve
-  - IP-CIDR,8.8.4.4/32,Googleplay,no-resolve
-  - IP-CIDR,8.8.8.0/24,Googleplay,no-resolve
-  - IP-CIDR,8.8.4.0/24,Googleplay,no-resolve
-  - IP-CIDR,2001:4860:4860::/32,Googleplay,no-resolve
-  - IP-CIDR6,2001:4860:4860::8888/128,Googleplay,no-resolve
-  - IP-CIDR6,2001:4860:4860::8844/128,Googleplay,no-resolve
-  - IP-CIDR,142.250.0.0/15,Googleplay,no-resolve
-  - IP-CIDR,172.217.0.0/16,Googleplay,no-resolve
-  - IP-CIDR,216.58.192.0/19,Googleplay,no-resolve
-  - IP-CIDR,216.239.32.0/19,Googleplay,no-resolve
-  - IP-CIDR,74.125.0.0/16,Googleplay,no-resolve
-  - IP-CIDR,209.85.128.0/17,Googleplay,no-resolve
-  - IP-CIDR,66.102.0.0/20,Googleplay,no-resolve
-  - IP-CIDR,66.249.64.0/20,Googleplay,no-resolve
-  - IP-CIDR,172.253.0.0/16,Googleplay,no-resolve
-  - IP-CIDR,34.64.0.0/10,Googleplay,no-resolve
-  - IP-CIDR,35.184.0.0/14,Googleplay,no-resolve
-  - IP-CIDR,35.192.0.0/14,Googleplay,no-resolve
-  - IP-CIDR,35.200.0.0/13,Googleplay,no-resolve
-  - IP-CIDR,35.208.0.0/13,Googleplay,no-resolve
-  - IP-CIDR,35.224.0.0/13,Googleplay,no-resolve
-  - IP-CIDR,35.232.0.0/13,Googleplay,no-resolve
-  - IP-CIDR,35.240.0.0/13,Googleplay,no-resolve
-  - IP-CIDR,64.233.160.0/19,Googleplay,no-resolve
-  - IP-CIDR,130.211.0.0/16,Googleplay,no-resolve
-  - IP-CIDR,2001:4860::/32,Googleplay,no-resolve
-  - IP-CIDR,2607:f8b0::/32,Googleplay,no-resolve
-  - IP-CIDR6,2001:4860::/32,Googleplay,no-resolve
-  - IP-CIDR6,2607:f8b0::/32,Googleplay,no-resolve
-  - DOMAIN-SUFFIX,ggpht.com,Googleplay
-  - DOMAIN-SUFFIX,gvt1.com,Googleplay
-  - DOMAIN-SUFFIX,gvt2.com,Googleplay
-  - DOMAIN-SUFFIX,gvt3.com,Googleplay
-  - DOMAIN-SUFFIX,ytimg.com,Googleplay
-  - DOMAIN-SUFFIX,goo.gl,Googleplay
-  - DOMAIN-SUFFIX,ip.sb,Googleplay
-  - DOMAIN-SUFFIX,ipip.net,Googleplay
-  - DOMAIN-SUFFIX,cip.cc,Googleplay
-  - DOMAIN-SUFFIX,ip138.com,Googleplay
-  - DOMAIN-SUFFIX,ip.cn,Googleplay
-  - DOMAIN-SUFFIX,ipw.cn,Googleplay
-  - DOMAIN-SUFFIX,whatismyipaddress.com,Googleplay
-  - DOMAIN-SUFFIX,whatismyip.com,Googleplay
-  - DOMAIN-SUFFIX,whatismyip.org,Googleplay
-  - DOMAIN-SUFFIX,whatsmyip.org,Googleplay
-  - DOMAIN-SUFFIX,ipleak.net,Googleplay
-  - DOMAIN-SUFFIX,browserleaks.com,Googleplay
-  - DOMAIN-SUFFIX,whoer.net,Googleplay
-  - DOMAIN-SUFFIX,ip.me,Googleplay
-  - DOMAIN-SUFFIX,ifconfig.me,Googleplay
-  - DOMAIN-SUFFIX,icanhazip.com,Googleplay
-  - DOMAIN-SUFFIX,checkip.amazonaws.com,Googleplay
-  - DOMAIN-SUFFIX,ip2location.com,Googleplay
-  - DOMAIN-SUFFIX,ipgeolocation.io,Googleplay
-  - DOMAIN-SUFFIX,geoiptool.com,Googleplay
-  - DOMAIN-SUFFIX,ipchicken.com,Googleplay
-  - DOMAIN-SUFFIX,showmyip.com,Googleplay
-  - DOMAIN-SUFFIX,ipaddress.com,Googleplay
-  - DOMAIN-SUFFIX,myip.com,Googleplay
-  - DOMAIN-SUFFIX,test-ipv6.com,Googleplay
-  - DOMAIN-SUFFIX,ipv6-test.com,Googleplay
-  - DOMAIN-SUFFIX,dnsleaktest.com,Googleplay
+  # 普通代理分流（费流量走 Proxies）
+  - DOMAIN-KEYWORD,game,Proxies
+  - DOMAIN-KEYWORD,googlevideo,Proxies
+  - DOMAIN-KEYWORD,github,Proxies
+  - DOMAIN-SUFFIX,github.com,Proxies
+  # 直连规则
+  - DOMAIN-KEYWORD,cn,DIRECT
+  - DOMAIN-SUFFIX,baidu.com,DIRECT
   - GEOIP,CN,DIRECT
+  # 兜底规则
   - MATCH,Proxies
