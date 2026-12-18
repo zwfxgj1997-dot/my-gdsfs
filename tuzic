@@ -40,8 +40,11 @@ dns:
     - 'https://223.6.6.6/dns-query'
     - 'https://doh.pub/dns-query'
   nameserver-policy:
-    # 解决 1024proxy 解析死循环问题
+    # 解决 1024proxy 和 ipdunar 解析死循环问题
     '*.1024proxy.io':
+      - '223.5.5.5'
+      - '119.29.29.29'
+    '*.ipdunar.com':
       - '223.5.5.5'
       - '119.29.29.29'
   fallback:
@@ -293,10 +296,77 @@ proxies:
   - { name: '玻利维亚9', server: 106.75.152.119, port: 883, type: socks5, username: e5265d18-149a832e-7e72f1, password: mobile-bo--- }
   - { name: '玻利维亚10', server: 106.75.152.119, port: 884, type: socks5, username: e5265d18-149a832e-6db0dc, password: mobile-bo--- }
 
+  # ========== 新增：巴基斯坦住宅代理 (共 30 个) ==========
+  # 移动/WiFi SOCKS5
+  - { name: '巴基斯坦1', server: 35.197.137.48, port: 800, type: socks5, username: e5265d18-149a832e-08b35e, password: mobile-pk---, udp: false }
+  - { name: '巴基斯坦2', server: 35.197.137.48, port: 801, type: socks5, username: e5265d18-149a832e-349d11, password: mobile-pk---, udp: false }
+  - { name: '巴基斯坦3', server: 35.197.137.48, port: 802, type: socks5, username: e5265d18-149a832e-1a0db3, password: mobile-pk---, udp: false }
+  - { name: '巴基斯坦4', server: 35.197.137.48, port: 803, type: socks5, username: e5265d18-149a832e-e31d53, password: mobile-pk---, udp: false }
+  - { name: '巴基斯坦5', server: 35.197.137.48, port: 804, type: socks5, username: e5265d18-149a832e-d8bab8, password: mobile-pk---, udp: false }
+  - { name: '巴基斯坦6', server: 35.240.134.48, port: 800, type: socks5, username: e5265d18-149a832e-3c36d5, password: wifi-pk-10--, udp: false }
+  - { name: '巴基斯坦7', server: 35.240.134.48, port: 801, type: socks5, username: e5265d18-149a832e-a817b5, password: wifi-pk-10--, udp: false }
+  - { name: '巴基斯坦8', server: 35.240.134.48, port: 802, type: socks5, username: e5265d18-149a832e-2bfb55, password: wifi-pk-10--, udp: false }
+  - { name: '巴基斯坦9', server: 35.240.134.48, port: 803, type: socks5, username: e5265d18-149a832e-ff9773, password: wifi-pk-10--, udp: false }
+  - { name: '巴基斯坦10', server: 35.240.134.48, port: 804, type: socks5, username: e5265d18-149a832e-1ee336, password: wifi-pk-10--, udp: false }
+
+  # 1024proxy HTTP (us-premium)
+  - { name: '巴基斯坦11', server: us-premium.1024proxy.io, port: 3000, type: http, username: "pamqv7edu856-region-PK-sid-tMvQHJiN-t-5", password: "wrb98qqv", udp: false }
+  - { name: '巴基斯坦12', server: us-premium.1024proxy.io, port: 3000, type: http, username: "pamqv7edu856-region-PK-sid-4jpin5wL-t-5", password: "wrb98qqv", udp: false }
+  - { name: '巴基斯坦13', server: us-premium.1024proxy.io, port: 3000, type: http, username: "pamqv7edu856-region-PK-sid-WraZ8x1g-t-5", password: "wrb98qqv", udp: false }
+  - { name: '巴基斯坦14', server: us-premium.1024proxy.io, port: 3000, type: http, username: "pamqv7edu856-region-PK-sid-vdDe7RMb-t-5", password: "wrb98qqv", udp: false }
+  - { name: '巴基斯坦15', server: us-premium.1024proxy.io, port: 3000, type: http, username: "pamqv7edu856-region-PK-sid-p11gv6E1-t-5", password: "wrb98qqv", udp: false }
+  - { name: '巴基斯坦16', server: us-premium.1024proxy.io, port: 3000, type: http, username: "pamqv7edu856-region-PK-sid-nHecCrTG-t-5", password: "wrb98qqv", udp: false }
+  - { name: '巴基斯坦17', server: us-premium.1024proxy.io, port: 3000, type: http, username: "pamqv7edu856-region-PK-sid-Dv3N1P22-t-5", password: "wrb98qqv", udp: false }
+  - { name: '巴基斯坦18', server: us-premium.1024proxy.io, port: 3000, type: http, username: "pamqv7edu856-region-PK-sid-c5anqFHt-t-5", password: "wrb98qqv", udp: false }
+  - { name: '巴基斯坦19', server: us-premium.1024proxy.io, port: 3000, type: http, username: "pamqv7edu856-region-PK-sid-gaXMjqMd-t-5", password: "wrb98qqv", udp: false }
+  - { name: '巴基斯坦20', server: us-premium.1024proxy.io, port: 3000, type: http, username: "pamqv7edu856-region-PK-sid-K4tBCdsX-t-5", password: "wrb98qqv", udp: false }
+
+  # ipdunar SOCKS5 (as.ipdunar.com, 粘性 20 分钟)
+  - { name: '巴基斯坦21', server: as.ipdunar.com, port: 7777, type: socks5, username: "ipdunar_ggf9aq_b34l4fuaxn-type-res-region-pk-session-jf7xwt4g-sesstime-20", password: "eaaikp9vzu4ucumr", udp: false }
+  - { name: '巴基斯坦22', server: as.ipdunar.com, port: 7777, type: socks5, username: "ipdunar_ggf9aq_b34l4fuaxn-type-res-region-pk-session-2doeb07a-sesstime-20", password: "eaaikp9vzu4ucumr", udp: false }
+  - { name: '巴基斯坦23', server: as.ipdunar.com, port: 7777, type: socks5, username: "ipdunar_ggf9aq_b34l4fuaxn-type-res-region-pk-session-6t7h41do-sesstime-20", password: "eaaikp9vzu4ucumr", udp: false }
+  - { name: '巴基斯坦24', server: as.ipdunar.com, port: 7777, type: socks5, username: "ipdunar_ggf9aq_b34l4fuaxn-type-res-region-pk-session-niogjtjg-sesstime-20", password: "eaaikp9vzu4ucumr", udp: false }
+  - { name: '巴基斯坦25', server: as.ipdunar.com, port: 7777, type: socks5, username: "ipdunar_ggf9aq_b34l4fuaxn-type-res-region-pk-session-3wjdq6vj-sesstime-20", password: "eaaikp9vzu4ucumr", udp: false }
+  - { name: '巴基斯坦26', server: as.ipdunar.com, port: 7777, type: socks5, username: "ipdunar_ggf9aq_b34l4fuaxn-type-res-region-pk-session-k6pzjmmg-sesstime-20", password: "eaaikp9vzu4ucumr", udp: false }
+  - { name: '巴基斯坦27', server: as.ipdunar.com, port: 7777, type: socks5, username: "ipdunar_ggf9aq_b34l4fuaxn-type-res-region-pk-session-ydmk06k5-sesstime-20", password: "eaaikp9vzu4ucumr", udp: false }
+  - { name: '巴基斯坦28', server: as.ipdunar.com, port: 7777, type: socks5, username: "ipdunar_ggf9aq_b34l4fuaxn-type-res-region-pk-session-9rgx12kj-sesstime-20", password: "eaaikp9vzu4ucumr", udp: false }
+  - { name: '巴基斯坦29', server: as.ipdunar.com, port: 7777, type: socks5, username: "ipdunar_ggf9aq_b34l4fuaxn-type-res-region-pk-session-nr8a1tu4-sesstime-20", password: "eaaikp9vzu4ucumr", udp: false }
+  - { name: '巴基斯坦30', server: as.ipdunar.com, port: 7777, type: socks5, username: "ipdunar_ggf9aq_b34l4fuaxn-type-res-region-pk-session-k8yoq43c-sesstime-20", password: "eaaikp9vzu4ucumr", udp: false }
+
 proxy-groups:
   - name: Googleplay
     type: select
     proxies:
+      - 巴基斯坦1
+      - 巴基斯坦2
+      - 巴基斯坦3
+      - 巴基斯坦4
+      - 巴基斯坦5
+      - 巴基斯坦6
+      - 巴基斯坦7
+      - 巴基斯坦8
+      - 巴基斯坦9
+      - 巴基斯坦10
+      - 巴基斯坦11
+      - 巴基斯坦12
+      - 巴基斯坦13
+      - 巴基斯坦14
+      - 巴基斯坦15
+      - 巴基斯坦16
+      - 巴基斯坦17
+      - 巴基斯坦18
+      - 巴基斯坦19
+      - 巴基斯坦20
+      - 巴基斯坦21
+      - 巴基斯坦22
+      - 巴基斯坦23
+      - 巴基斯坦24
+      - 巴基斯坦25
+      - 巴基斯坦26
+      - 巴基斯坦27
+      - 巴基斯坦28
+      - 巴基斯坦29
+      - 巴基斯坦30
       - 尼日1
       - 尼日2
       - 尼日3
@@ -801,16 +871,31 @@ proxy-groups:
       - '蒙古'
 
 rules:
-  # ========== 你的自定义优先规则 ==========
+  # ========== 强制 Google Play 下载 APK 走主节点 (不消耗住宅代理流量) ==========
+  - DOMAIN-SUFFIX,gvt1.com,Proxies
+  - DOMAIN-SUFFIX,gvt2.com,Proxies
+  - DOMAIN-SUFFIX,gvt3.com,Proxies
+  - DOMAIN-SUFFIX,dl.google.com,Proxies
+  - DOMAIN-SUFFIX,dl-ssl.google.com,Proxies
+  - DOMAIN-SUFFIX,ggpht.com,Proxies
+
+  # ========== 游戏与主节点规则 ==========
   - DOMAIN-SUFFIX,dequgames.com,Proxies
   - DOMAIN-SUFFIX,ook.dequgames.com,Proxies
   - DOMAIN-KEYWORD,orderofkings,Proxies
   - PROCESS-NAME,com.dequ.m3dw2,Proxies
+
+  # ========== Google 支付与风控防泄漏 (统一走住宅代理 Googleplay) ==========
+  - DOMAIN-SUFFIX,payments.google.com,Googleplay
+  - DOMAIN-SUFFIX,pay.google.com,Googleplay
   - DOMAIN-SUFFIX,play.google.com,Googleplay
   - DOMAIN,play-fe.googleapis.com,Googleplay
+  - DOMAIN-SUFFIX,android.clients.google.com,Googleplay
   - DOMAIN-SUFFIX,googleapis.com,Googleplay
   - DOMAIN-SUFFIX,googleusercontent.com,Googleplay
   - DOMAIN-SUFFIX,gstatic.com,Googleplay
+
+  # ========== IP 检测规则 ==========
   - DOMAIN-SUFFIX,ipapi.co,Googleplay
   - DOMAIN-SUFFIX,ip-api.com,Googleplay
   - DOMAIN-SUFFIX,api.ip.sb,Googleplay
@@ -1116,6 +1201,7 @@ rules:
   - DOMAIN-SUFFIX,ggpht.com,Proxies
   - DOMAIN-SUFFIX,ghostnoteapp.com,Proxies
   - DOMAIN-SUFFIX,git.io,Proxies
+  - DOMAIN-KEYWORD,github,Proxies
   - DOMAIN-SUFFIX,globalsign.com,Proxies
   - DOMAIN-SUFFIX,gmodules.com,Proxies
   - DOMAIN-SUFFIX,godaddy.com,Proxies
