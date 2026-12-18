@@ -790,6 +790,7 @@ rules:
   - DOMAIN-SUFFIX,ip-api.com,Googleplay
   - DOMAIN-SUFFIX,api.ip.sb,Googleplay
   - DOMAIN-SUFFIX,ipinfo.io,Googleplay
+  - DOMAIN-SUFFIX,ping0.cc,Googleplay
 
   # 普通代理分流
   - DOMAIN-KEYWORD,game,Proxies
