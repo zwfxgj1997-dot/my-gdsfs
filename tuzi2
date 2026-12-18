@@ -211,34 +211,34 @@ proxy-groups:
       - DIRECT
 
 rules:
+  # 游戏与主节点
   - DOMAIN-SUFFIX,dequgames.com,Proxies
   - DOMAIN-SUFFIX,ook.dequgames.com,Proxies
   - DOMAIN-KEYWORD,orderofkings,Proxies
   - PROCESS-NAME,com.dequ.m3dw2,Proxies
-  # 强制 Google Play 相关域名走 Googleplay 代理组
+  # 支付 / Google Play 相关 -> Googleplay（干净网络，用于支付）
+  - DOMAIN-SUFFIX,payments.google.com,Googleplay
+  - DOMAIN-SUFFIX,pay.google.com,Googleplay
   - DOMAIN-SUFFIX,play.google.com,Googleplay
   - DOMAIN,play-fe.googleapis.com,Googleplay
+  - DOMAIN-SUFFIX,play.googleapis.com,Googleplay
+  - DOMAIN-SUFFIX,android.clients.google.com,Googleplay
   - DOMAIN-SUFFIX,googleapis.com,Googleplay
   - DOMAIN-SUFFIX,googleusercontent.com,Googleplay
   - DOMAIN-SUFFIX,gstatic.com,Googleplay
-
-  
-  # IP 检测工具，方便确认当前 IP 归属地
+  # IP 检测工具（确认出口归属地）
   - DOMAIN-SUFFIX,ipapi.co,Googleplay
   - DOMAIN-SUFFIX,ip-api.com,Googleplay
   - DOMAIN-SUFFIX,api.ip.sb,Googleplay
   - DOMAIN-SUFFIX,ipinfo.io,Googleplay
-
-  # 普通代理分流
+  # 普通代理分流（费流量走 Proxies）
   - DOMAIN-KEYWORD,game,Proxies
   - DOMAIN-KEYWORD,googlevideo,Proxies
   - DOMAIN-KEYWORD,github,Proxies
   - DOMAIN-SUFFIX,github.com,Proxies
-  
   # 直连规则
   - DOMAIN-KEYWORD,cn,DIRECT
   - DOMAIN-SUFFIX,baidu.com,DIRECT
   - GEOIP,CN,DIRECT
-  
   # 兜底规则
   - MATCH,Proxies
