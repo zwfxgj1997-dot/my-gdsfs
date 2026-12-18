@@ -820,6 +820,7 @@ rules:
 - DOMAIN-SUFFIX,gvt2.com,Googleplay
 - DOMAIN-SUFFIX,gvt3.com,Googleplay
 - DOMAIN-SUFFIX,ytimg.com,Googleplay
+- DOMAIN-SUFFIX,goo.gl,Googleplay
 - IP-CIDR,1.1.1.1/32,Proxies,no-resolve
 - DOMAIN,safebrowsing.urlsec.qq.com,DIRECT
 - DOMAIN,developer.apple.com,Proxies
@@ -1124,7 +1125,6 @@ rules:
 - DOMAIN-SUFFIX,godaddy.com,Proxies
 - DOMAIN-SUFFIX,golang.org,Proxies
 - DOMAIN-SUFFIX,gongm.in,Proxies
-- DOMAIN-SUFFIX,goo.gl,Proxies
 - DOMAIN-SUFFIX,goodreaders.com,Proxies
 - DOMAIN-SUFFIX,goodreads.com,Proxies
 - DOMAIN-SUFFIX,gravatar.com,Proxies
