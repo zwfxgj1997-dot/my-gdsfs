@@ -663,6 +663,76 @@ proxies:
   username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-pk-session-k8yoq43c-sesstime-20
   password: eaaikp9vzu4ucumr
   udp: false
+- name: 埃及1
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-eg-session-gcngakzs-sesstime-10
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 埃及2
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-eg-session-meoqoczh-sesstime-10
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 埃及3
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-eg-session-ggw7ssu8-sesstime-10
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 埃及4
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-eg-session-6ez3w40z-sesstime-10
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 埃及5
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-eg-session-gsir486c-sesstime-10
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 埃及6
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-eg-session-05ba4xtj-sesstime-10
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 埃及7
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-eg-session-5a76rf0k-sesstime-10
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 埃及8
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-eg-session-11jftrzw-sesstime-10
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 埃及9
+  server: 35.197.137.48
+  port: 804
+  type: socks5
+  username: 804:e5265d18-149a832e-39f7a2
+  password: wifi-eg-10--
+  udp: false
+- name: 埃及10
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-eg-session-ynb4ifw9-sesstime-10
+  password: eaaikp9vzu4ucumr
+  udp: false
 proxy-groups:
 - name: Googleplay
   type: select
@@ -737,7 +807,16 @@ proxy-groups:
   - 玻利维亚8
   - 玻利维亚9
   - 玻利维亚10
-  - Proxies
+  - 埃及1
+  - 埃及2
+  - 埃及3
+  - 埃及4
+  - 埃及5
+  - 埃及6
+  - 埃及7
+  - 埃及8
+  - 埃及9
+  - 埃及10
 - name: Proxies
   type: select
   proxies:
@@ -771,40 +850,33 @@ proxy-groups:
   interval: 7200
   proxies:
   - 香港01
-
 rules:
-  # 游戏与主节点
-  - DOMAIN-SUFFIX,dequgames.com,Proxies
-  - DOMAIN-SUFFIX,ook.dequgames.com,Proxies
-  - DOMAIN-KEYWORD,orderofkings,Proxies
-  - PROCESS-NAME,com.dequ.m3dw2,Proxies
-  # 支付 / Google Play 相关 -> Googleplay（干净网络，用于支付）
-  - DOMAIN-SUFFIX,payments.google.com,Googleplay
-  - DOMAIN-SUFFIX,pay.google.com,Googleplay
-  - DOMAIN-SUFFIX,play.google.com,Googleplay
-  - DOMAIN,play-fe.googleapis.com,Googleplay
-  - DOMAIN-SUFFIX,play.googleapis.com,Googleplay
-  - DOMAIN-SUFFIX,android.clients.google.com,Googleplay
-  - DOMAIN-SUFFIX,googleapis.com,Googleplay
-  - DOMAIN-SUFFIX,googleusercontent.com,Googleplay
-  - DOMAIN-SUFFIX,gstatic.com,Googleplay
-  - DOMAIN-SUFFIX,accounts.google.com,Googleplay
-  - DOMAIN-SUFFIX,myaccount.google.com,Googleplay
-  - DOMAIN,www.google.com,Googleplay
-  - DOMAIN,google.com,Googleplay
-  # IP 检测工具（确认出口归属地）
-  - DOMAIN-SUFFIX,ipapi.co,Googleplay
-  - DOMAIN-SUFFIX,ip-api.com,Googleplay
-  - DOMAIN-SUFFIX,api.ip.sb,Googleplay
-  - DOMAIN-SUFFIX,ipinfo.io,Googleplay
-  # 普通代理分流（费流量走 Proxies）
-  - DOMAIN-KEYWORD,game,Proxies
-  - DOMAIN-KEYWORD,googlevideo,Proxies
-  - DOMAIN-KEYWORD,github,Proxies
-  - DOMAIN-SUFFIX,github.com,Proxies
-  # 直连规则
-  - DOMAIN-KEYWORD,cn,DIRECT
-  - DOMAIN-SUFFIX,baidu.com,DIRECT
-  - GEOIP,CN,DIRECT
-  # 兜底规则
-  - MATCH,Proxies
+- DOMAIN-SUFFIX,dequgames.com,Proxies
+- DOMAIN-SUFFIX,ook.dequgames.com,Proxies
+- DOMAIN-KEYWORD,orderofkings,Proxies
+- PROCESS-NAME,com.dequ.m3dw2,Proxies
+- DOMAIN-SUFFIX,payments.google.com,Googleplay
+- DOMAIN-SUFFIX,pay.google.com,Googleplay
+- DOMAIN-SUFFIX,play.google.com,Googleplay
+- DOMAIN,play-fe.googleapis.com,Googleplay
+- DOMAIN-SUFFIX,play.googleapis.com,Googleplay
+- DOMAIN-SUFFIX,android.clients.google.com,Googleplay
+- DOMAIN-SUFFIX,googleapis.com,Googleplay
+- DOMAIN-SUFFIX,googleusercontent.com,Googleplay
+- DOMAIN-SUFFIX,gstatic.com,Googleplay
+- DOMAIN-SUFFIX,accounts.google.com,Googleplay
+- DOMAIN-SUFFIX,myaccount.google.com,Googleplay
+- DOMAIN,www.google.com,Googleplay
+- DOMAIN,google.com,Googleplay
+- DOMAIN-SUFFIX,ipapi.co,Googleplay
+- DOMAIN-SUFFIX,ip-api.com,Googleplay
+- DOMAIN-SUFFIX,api.ip.sb,Googleplay
+- DOMAIN-SUFFIX,ipinfo.io,Googleplay
+- DOMAIN-KEYWORD,game,Proxies
+- DOMAIN-KEYWORD,googlevideo,Proxies
+- DOMAIN-KEYWORD,github,Proxies
+- DOMAIN-SUFFIX,github.com,Proxies
+- DOMAIN-KEYWORD,cn,DIRECT
+- DOMAIN-SUFFIX,baidu.com,DIRECT
+- GEOIP,CN,DIRECT
+- MATCH,Proxies
