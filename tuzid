@@ -369,90 +369,105 @@ proxies:
   type: socks5
   username: e5265d18-149a832e-706ae9
   password: mobile-ph---
+  udp: false
 - name: 菲律宾2
   server: 106.75.152.119
   port: 881
   type: socks5
   username: e5265d18-149a832e-9a2c3f
   password: mobile-ph---
+  udp: false
 - name: 菲律宾3
   server: 106.75.152.119
   port: 882
   type: socks5
   username: e5265d18-149a832e-2f7838
   password: mobile-ph---
+  udp: false
 - name: 菲律宾4
   server: 106.75.152.119
   port: 883
   type: socks5
   username: e5265d18-149a832e-143b71
   password: mobile-ph---
+  udp: false
 - name: 菲律宾5
   server: 106.75.152.119
   port: 884
   type: socks5
   username: e5265d18-149a832e-d4f84d
   password: mobile-ph---
+  udp: false
 - name: 玻利维亚1
   server: 106.75.152.119
   port: 1000
   type: socks5
   username: e5265d18-149a832e-67f39a
   password: wifi-bo-10--
+  udp: false
 - name: 玻利维亚2
   server: 106.75.152.119
   port: 1001
   type: socks5
   username: e5265d18-149a832e-4f9afc
   password: wifi-bo-10--
+  udp: false
 - name: 玻利维亚3
   server: 106.75.152.119
   port: 1002
   type: socks5
   username: e5265d18-149a832e-442331
   password: wifi-bo-10--
+  udp: false
 - name: 玻利维亚4
   server: 106.75.152.119
   port: 1003
   type: socks5
   username: e5265d18-149a832e-4f779
   password: wifi-bo-10--
+  udp: false
 - name: 玻利维亚5
   server: 106.75.152.119
   port: 1004
   type: socks5
   username: e5265d18-149a832e-db249d
   password: wifi-bo-10--
+  udp: false
 - name: 玻利维亚6
   server: 106.75.152.119
   port: 880
   type: socks5
   username: e5265d18-149a832e-626347
   password: mobile-bo---
+  udp: false
 - name: 玻利维亚7
   server: 106.75.152.119
   port: 881
   type: socks5
   username: e5265d18-149a832e-336a20
   password: mobile-bo---
+  udp: false
 - name: 玻利维亚8
   server: 106.75.152.119
   port: 882
   type: socks5
   username: e5265d18-149a832e-bf83bb
   password: mobile-bo---
+  udp: false
 - name: 玻利维亚9
   server: 106.75.152.119
   port: 883
   type: socks5
   username: e5265d18-149a832e-7e72f1
   password: mobile-bo---
+  udp: false
 - name: 玻利维亚10
   server: 106.75.152.119
   port: 884
   type: socks5
   username: e5265d18-149a832e-6db0dc
   password: mobile-bo---
+  udp: false
 - name: 巴基斯坦1
   server: 35.197.137.48
   port: 800
@@ -733,6 +748,148 @@ proxies:
   username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-eg-session-ynb4ifw9-sesstime-10
   password: eaaikp9vzu4ucumr
   udp: false
+- name: 尼日H1
+  server: hk-premium.1024proxy.io
+  port: 3000
+  type: http
+  username: pamqv7edu856-region-NG-sid-CpUBWAm9-t-15
+  password: wrb98qqv
+  udp: false
+- name: 尼日H2
+  server: hk-premium.1024proxy.io
+  port: 3000
+  type: http
+  username: pamqv7edu856-region-NG-sid-LY2QCQu7-t-15
+  password: wrb98qqv
+  udp: false
+- name: 尼日H3
+  server: hk-premium.1024proxy.io
+  port: 3000
+  type: http
+  username: pamqv7edu856-region-NG-sid-aC3zRirN-t-15
+  password: wrb98qqv
+  udp: false
+# (实测不可用，保留备查)
+# - name: 尼日H4
+#   server: hk-premium.1024proxy.io
+#   port: 3000
+#   type: http
+#   username: pamqv7edu856-region-NG-sid-wmw9NSzN-t-15
+#   password: wrb98qqv
+#   udp: false
+- name: 尼日H5
+  server: hk-premium.1024proxy.io
+  port: 3000
+  type: http
+  username: pamqv7edu856-region-NG-sid-Xr819Bnc-t-15
+  password: wrb98qqv
+  udp: false
+- name: 尼日H6
+  server: hk-premium.1024proxy.io
+  port: 3000
+  type: http
+  username: pamqv7edu856-region-NG-sid-CGEaDEnD-t-15
+  password: wrb98qqv
+  udp: false
+- name: 尼日H7
+  server: hk-premium.1024proxy.io
+  port: 3000
+  type: http
+  username: pamqv7edu856-region-NG-sid-FASauqHD-t-15
+  password: wrb98qqv
+  udp: false
+- name: 尼日H8
+  server: hk-premium.1024proxy.io
+  port: 3000
+  type: http
+  username: pamqv7edu856-region-NG-sid-gTYbDtMt-t-15
+  password: wrb98qqv
+  udp: false
+- name: 尼日H9
+  server: hk-premium.1024proxy.io
+  port: 3000
+  type: http
+  username: pamqv7edu856-region-NG-sid-Tx1FvnUP-t-15
+  password: wrb98qqv
+  udp: false
+- name: 尼日H10
+  server: hk-premium.1024proxy.io
+  port: 3000
+  type: http
+  username: pamqv7edu856-region-NG-sid-j4Y2x3nP-t-15
+  password: wrb98qqv
+  udp: false
+- name: 尼日E1
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-ng-session-ya9r8dhj-sesstime-15
+  password: eaaikp9vzu4ucumr
+  udp: false
+# (实测不可用，保留备查)
+# - name: 尼日E2
+#   server: eu.ipdunar.com
+#   port: 7777
+#   type: socks5
+#   username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-ng-session-w7y1ij5b-sesstime-15
+#   password: eaaikp9vzu4ucumr
+#   udp: false
+- name: 尼日E3
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-ng-session-eadad9fb-sesstime-15
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 尼日E4
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-ng-session-kmd72o96-sesstime-15
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 尼日E5
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-ng-session-oexx96fz-sesstime-15
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 尼日E6
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-ng-session-bdj38vp7-sesstime-15
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 尼日E7
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-ng-session-8npxv55c-sesstime-15
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 尼日E8
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-ng-session-apxzp408-sesstime-15
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 尼日E9
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-ng-session-7akvqu0f-sesstime-15
+  password: eaaikp9vzu4ucumr
+  udp: false
+- name: 尼日E10
+  server: eu.ipdunar.com
+  port: 7777
+  type: socks5
+  username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-ng-session-xclg2tgr-sesstime-15
+  password: eaaikp9vzu4ucumr
+  udp: false
 proxy-groups:
 - name: Googleplay
   type: select
@@ -817,6 +974,24 @@ proxy-groups:
   - 埃及8
   - 埃及9
   - 埃及10
+  - 尼日H1
+  - 尼日H2
+  - 尼日H3
+  - 尼日H5
+  - 尼日H6
+  - 尼日H7
+  - 尼日H8
+  - 尼日H9
+  - 尼日H10
+  - 尼日E1
+  - 尼日E3
+  - 尼日E4
+  - 尼日E5
+  - 尼日E6
+  - 尼日E7
+  - 尼日E8
+  - 尼日E9
+  - 尼日E10
 - name: Proxies
   type: select
   proxies:
@@ -868,16 +1043,6 @@ rules:
 - DOMAIN-SUFFIX,myaccount.google.com,Googleplay
 - DOMAIN,www.google.com,Googleplay
 - DOMAIN,google.com,Googleplay
-- DOMAIN-SUFFIX,dl.google.com,Googleplay
-- DOMAIN-SUFFIX,clients2.google.com,Googleplay
-- DOMAIN-SUFFIX,update.googleapis.com,Googleplay
-- DOMAIN-SUFFIX,android.googleapis.com,Googleplay
-- DOMAIN-SUFFIX,ggpht.com,Googleplay
-- DOMAIN-SUFFIX,pki.goog,Googleplay
-- DOMAIN-SUFFIX,gvt2.com,Googleplay
-- DOMAIN-SUFFIX,gvt1.com,Googleplay
-- DOMAIN-SUFFIX,google.com,Googleplay      # 直接覆盖 google.com 全量
-- GEOIP,CN,Googleplay
 - DOMAIN-SUFFIX,ipapi.co,Googleplay
 - DOMAIN-SUFFIX,ip-api.com,Googleplay
 - DOMAIN-SUFFIX,api.ip.sb,Googleplay
