@@ -868,6 +868,16 @@ rules:
 - DOMAIN-SUFFIX,myaccount.google.com,Googleplay
 - DOMAIN,www.google.com,Googleplay
 - DOMAIN,google.com,Googleplay
+- DOMAIN-SUFFIX,dl.google.com,Googleplay
+- DOMAIN-SUFFIX,clients2.google.com,Googleplay
+- DOMAIN-SUFFIX,update.googleapis.com,Googleplay
+- DOMAIN-SUFFIX,android.googleapis.com,Googleplay
+- DOMAIN-SUFFIX,ggpht.com,Googleplay
+- DOMAIN-SUFFIX,pki.goog,Googleplay
+- DOMAIN-SUFFIX,gvt2.com,Googleplay
+- DOMAIN-SUFFIX,gvt1.com,Googleplay
+- DOMAIN-SUFFIX,google.com,Googleplay      # 直接覆盖 google.com 全量
+- GEOIP,CN,Googleplay
 - DOMAIN-SUFFIX,ipapi.co,Googleplay
 - DOMAIN-SUFFIX,ip-api.com,Googleplay
 - DOMAIN-SUFFIX,api.ip.sb,Googleplay
