@@ -7,6 +7,17 @@
 #   - 下载域名（dl.google.com / clients*.google.com / *.gvt1.com）不进 Googleplay，
 #     留在 Proxies / 走国内 CDN，避免下载速度被代理拖慢
 #   - 已删除不常用地区（原 100+ 个 anytls 国家节点）
+#  【2026-12-27 v2】以 12-25 版为底，补入：
+#   - 尼日-健康 / 巴基斯坦-健康（fallback，各自只含本国节点，按实测速度排序；探测 www.google.com/generate_204，20s/6s）
+#   - 默认用「巴基斯坦-健康」（要用尼日就在 Googleplay 组里切「尼日-健康」）
+#   - Googleplay 组去掉 DIRECT，健康组只含本国节点：该国节点全挂就直接失败，不会漂到别国报“地区错误”
+#   - 付款域名保留走 Googleplay（不再 REJECT，付款可正常进行）
+#   - 补回私有网段直连；PROCESS-NAME 注释掉（旧 FlClash 内核不支持会整份拒载）
+#   - respect-rules false / DNS listen 0.0.0.0:5334（连通性修复）
+#  【2026-12-28】并入用户提供的 VLESS 订阅（HK/JP/SG/US 共 11 个 Reality 节点），
+#     已加入 Proxies / 自动选择 / 故障转移 组；Googleplay 组未改动（仍只用巴基斯坦/尼日）。
+#     2026-12-28 实测：HK Gomami 04 / HK Gomami 06 / US DMIT 02 / US DMIT 04 可用（0.5-1.2s）；
+#     JP 三个 REALITY 认证失败、SG 四个 TCP 连不通（疑似订阅侧节点失效/换密钥），保留但不建议选。
 # =====================================================================
 mixed-port: 7890
 allow-lan: true
@@ -749,6 +760,149 @@ proxies:
     username: ipdunar_ggf9aq_b34l4fuaxn-type-res-region-ng-session-xclg2tgr-sesstime-15
     password: eaaikp9vzu4ucumr
     udp: false
+-   name: 🇭🇰 HK Gomami 04 (1.5x)
+    type: vless
+    server: 103.73.220.158
+    port: 443
+    uuid: f502fece-f78c-4261-9f39-0873bc0002dd
+    flow: xtls-rprx-vision
+    network: tcp
+    tls: true
+    udp: true
+    servername: d1--ov-gotcha07.bilivideo.com
+    reality-opts:
+      public-key: yVoodbT4h4QAypxp7k7JxkFGa2VBa1p0H36DMhtZVxE
+    client-fingerprint: safari
+-   name: 🇭🇰 HK Gomami 06 (1.5x)
+    type: vless
+    server: 141.11.77.150
+    port: 443
+    uuid: f502fece-f78c-4261-9f39-0873bc0002dd
+    flow: xtls-rprx-vision
+    network: tcp
+    tls: true
+    udp: true
+    servername: www.nextstophongkong.com
+    reality-opts:
+      public-key: JU6FYV5c4nw7S-nKJ4kxfT6sDaVVYT2wAA9Ktb0pzRI
+    client-fingerprint: safari
+-   name: 🇯🇵 JP Gomami 05
+    type: vless
+    server: 64.204.67.167
+    port: 443
+    uuid: f502fece-f78c-4261-9f39-0873bc0002dd
+    flow: xtls-rprx-vision
+    network: tcp
+    tls: true
+    udp: true
+    servername: japanstartshere.com
+    reality-opts:
+      public-key: 5Ji5pMNkDPi-e3bLhSDBr-ImLba3ju0WtQDI4SllnnY
+    client-fingerprint: chrome
+-   name: 🇯🇵 JP Neburst 04
+    type: vless
+    server: 23.129.140.113
+    port: 443
+    uuid: f502fece-f78c-4261-9f39-0873bc0002dd
+    flow: xtls-rprx-vision
+    network: tcp
+    tls: true
+    udp: true
+    servername: www.japan.travel
+    reality-opts:
+      public-key: 1cWawtvbaUzDdKx7B_XbCfsMfMJ8x2t7vv1YlPgGoAE
+    client-fingerprint: safari
+-   name: 🇯🇵 JP Neburst 05
+    type: vless
+    server: 152.175.210.63
+    port: 443
+    uuid: f502fece-f78c-4261-9f39-0873bc0002dd
+    flow: xtls-rprx-vision
+    network: tcp
+    tls: true
+    udp: true
+    servername: work.yolo-japan.com
+    reality-opts:
+      public-key: 6zQEsTcXeiEdhgjyxMSWFvnHFb5jS21TMGCp4UbRw1s
+    client-fingerprint: chrome
+-   name: 🇸🇬 SG Gomami 02
+    type: vless
+    server: 103.26.8.29
+    port: 443
+    uuid: f502fece-f78c-4261-9f39-0873bc0002dd
+    flow: xtls-rprx-vision
+    network: tcp
+    tls: true
+    udp: true
+    servername: www.douyin.com
+    reality-opts:
+      public-key: wpZpk0oLuQYcBH9qMHNfk4-NwVSrqiJGz1zDt_3Fm2Y
+    client-fingerprint: chrome
+-   name: 🇸🇬 SG Gomami 04
+    type: vless
+    server: 178.94.15.20
+    port: 443
+    uuid: f502fece-f78c-4261-9f39-0873bc0002dd
+    flow: xtls-rprx-vision
+    network: tcp
+    tls: true
+    udp: true
+    servername: nus.edu.sg
+    reality-opts:
+      public-key: UNnacNUmen7x2BtW3xCU7SOIeHPTceJjMO8i1ukHcGE
+    client-fingerprint: chrome
+-   name: 🇸🇬 SG Gomami 05
+    type: vless
+    server: 103.26.8.103
+    port: 443
+    uuid: f502fece-f78c-4261-9f39-0873bc0002dd
+    flow: xtls-rprx-vision
+    network: tcp
+    tls: true
+    udp: true
+    servername: intrepidtravel.com
+    reality-opts:
+      public-key: 4KmOxHNjO4vZ59bph9CZgAEhZmJsBhUEfz6__opty1o
+    client-fingerprint: safari
+-   name: 🇸🇬 SG Gomami 06
+    type: vless
+    server: 103.26.8.5
+    port: 443
+    uuid: f502fece-f78c-4261-9f39-0873bc0002dd
+    flow: xtls-rprx-vision
+    network: tcp
+    tls: true
+    udp: true
+    servername: www.sutd.edu.sg
+    reality-opts:
+      public-key: abcLjMgCjtldDuTctgFUrkuC-8kKKIEgW0-9RZBn73A
+    client-fingerprint: chrome
+-   name: 🇺🇸 US DMIT 02 (0.8x)
+    type: vless
+    server: 154.26.182.35
+    port: 443
+    uuid: f502fece-f78c-4261-9f39-0873bc0002dd
+    flow: xtls-rprx-vision
+    network: tcp
+    tls: true
+    udp: true
+    servername: www.ihg.com
+    reality-opts:
+      public-key: jFhKdtDZraFYELaC61oUhORS7gshnv3JfUDk0xh7ND4
+    client-fingerprint: chrome
+-   name: 🇺🇸 US DMIT 04 (0.8x)
+    type: vless
+    server: 179.255.103.226
+    port: 443
+    uuid: f502fece-f78c-4261-9f39-0873bc0002dd
+    flow: xtls-rprx-vision
+    network: tcp
+    tls: true
+    udp: true
+    servername: maze.toys
+    reality-opts:
+      public-key: eSIMr-32aezFgRUFEfqefs1GlejGrV02TLIowbnPTyA
+    client-fingerprint: safari
 proxy-groups:
 - name: Proxies
   type: select
@@ -768,6 +922,17 @@ proxy-groups:
   - 尼日3
   - 尼日4
   - 尼日5
+  - '🇭🇰 HK Gomami 04 (1.5x)'
+  - '🇭🇰 HK Gomami 06 (1.5x)'
+  - '🇺🇸 US DMIT 02 (0.8x)'
+  - '🇺🇸 US DMIT 04 (0.8x)'
+  - '🇯🇵 JP Gomami 05'
+  - '🇯🇵 JP Neburst 04'
+  - '🇯🇵 JP Neburst 05'
+  - '🇸🇬 SG Gomami 02'
+  - '🇸🇬 SG Gomami 04'
+  - '🇸🇬 SG Gomami 05'
+  - '🇸🇬 SG Gomami 06'
   - 自动选择
   - 故障转移
   - DIRECT
@@ -857,21 +1022,44 @@ proxy-groups:
   - 埃及8
   - 埃及9
   - 埃及10
-  - DIRECT
-  - Googleplay-健康
-- name: Googleplay-健康
+  - 尼日-健康
+  - 巴基斯坦-健康
+- name: 尼日-健康
   type: fallback
   proxies:
-  - 尼日H1
-  - 尼日1
-  - 尼日2
-  - 尼日3
   - 尼日4
+  - 尼日6
+  - 尼日2
+  - 尼日7
+  - 尼日1
   - 尼日5
-  url: http://cp.cloudflare.com/generate_204
-  interval: 30
+  - 尼日10
+  - 尼日9
+  - 尼日8
+  - 尼日H1
+  - 尼日H3
+  url: https://www.google.com/generate_204
+  interval: 20
   lazy: false
-  timeout: 5000
+  timeout: 6000
+- name: 巴基斯坦-健康
+  type: fallback
+  proxies:
+  - 巴基斯坦23
+  - 巴基斯坦25
+  - 巴基斯坦27
+  - 巴基斯坦30
+  - 巴基斯坦26
+  - 巴基斯坦22
+  - 巴基斯坦12
+  - 巴基斯坦11
+  - 巴基斯坦14
+  - 巴基斯坦16
+  - 巴基斯坦15
+  url: https://www.google.com/generate_204
+  interval: 20
+  lazy: false
+  timeout: 6000
 - name: 自动选择
   type: url-test
   proxies:
@@ -885,6 +1073,17 @@ proxy-groups:
   - 台湾02
   - 美国01
   - 美国02
+  - '🇭🇰 HK Gomami 04 (1.5x)'
+  - '🇭🇰 HK Gomami 06 (1.5x)'
+  - '🇺🇸 US DMIT 02 (0.8x)'
+  - '🇺🇸 US DMIT 04 (0.8x)'
+  - '🇯🇵 JP Gomami 05'
+  - '🇯🇵 JP Neburst 04'
+  - '🇯🇵 JP Neburst 05'
+  - '🇸🇬 SG Gomami 02'
+  - '🇸🇬 SG Gomami 04'
+  - '🇸🇬 SG Gomami 05'
+  - '🇸🇬 SG Gomami 06'
   url: http://www.gstatic.com/generate_204
   interval: 86400
 - name: 故障转移
@@ -900,20 +1099,22 @@ proxy-groups:
   - 台湾02
   - 美国01
   - 美国02
+  - '🇭🇰 HK Gomami 04 (1.5x)'
+  - '🇭🇰 HK Gomami 06 (1.5x)'
+  - '🇺🇸 US DMIT 02 (0.8x)'
+  - '🇺🇸 US DMIT 04 (0.8x)'
+  - '🇯🇵 JP Gomami 05'
+  - '🇯🇵 JP Neburst 04'
+  - '🇯🇵 JP Neburst 05'
+  - '🇸🇬 SG Gomami 02'
+  - '🇸🇬 SG Gomami 04'
+  - '🇸🇬 SG Gomami 05'
+  - '🇸🇬 SG Gomami 06'
   url: http://www.gstatic.com/generate_204
   interval: 7200
 
 rules:
-  # ==== 私有地址 / 局域网（补回订阅里原有的规则） ====
-  # ==== 付款关键路径：最先阻断（必须排在所有 Googleplay 规则之前）====
-  - 'DOMAIN-SUFFIX,payments.google.com,REJECT'
-  - 'DOMAIN-SUFFIX,pay.google.com,REJECT'
-  - 'DOMAIN-SUFFIX,checkout.google.com,REJECT'
-  - 'DOMAIN-SUFFIX,payments.googleapis.com,REJECT'
-  - 'DOMAIN-SUFFIX,payments-cdn.google.com,REJECT'
-  - 'DOMAIN-SUFFIX,googlemerchantcenter.com,REJECT'
-  - 'DOMAIN-SUFFIX,ogads-pa.clients6.google.com,REJECT'
-  - 'DOMAIN-SUFFIX,wallet.google.com,REJECT'
+  # ==== 私有地址 / 局域网直连 ====
   - 'IP-CIDR,127.0.0.0/8,DIRECT'
   - 'IP-CIDR,172.16.0.0/12,DIRECT'
   - 'IP-CIDR,192.168.0.0/16,DIRECT'
@@ -926,6 +1127,36 @@ rules:
   - 'DOMAIN-SUFFIX,dequgames.com,Proxies'
   - 'DOMAIN-SUFFIX,ook.dequgames.com,Proxies'
   - 'DOMAIN-KEYWORD,orderofkings,Proxies'
+  # 旧 FlClash 内核不支持 PROCESS-NAME，加载会整份配置被拒，故注释掉
+  # - 'PROCESS-NAME,com.dequ.m3dw2,Proxies'
+  # ==== Google Play 付款信令（必须走 Googleplay 组） ====
+  - 'DOMAIN-SUFFIX,payments.google.com,Googleplay'
+  - 'DOMAIN-SUFFIX,pay.google.com,Googleplay'
+  - 'DOMAIN-SUFFIX,checkout.google.com,Googleplay'
+  - 'DOMAIN-SUFFIX,payments.googleapis.com,Googleplay'
+  - 'DOMAIN-SUFFIX,payments-cdn.google.com,Googleplay'
+  - 'DOMAIN-SUFFIX,googlemerchantcenter.com,Googleplay'
+  - 'DOMAIN-SUFFIX,ogads-pa.clients6.google.com,Googleplay'
+  - 'DOMAIN-SUFFIX,wallet.google.com,Googleplay'
+  - 'DOMAIN-SUFFIX,play.google.com,Googleplay'
+  - 'DOMAIN,play-fe.googleapis.com,Googleplay'
+  - 'DOMAIN-SUFFIX,play.googleapis.com,Googleplay'
+  - 'DOMAIN-SUFFIX,android.clients.google.com,Googleplay'
+  - 'DOMAIN-SUFFIX,googleapis.com,Googleplay'
+  - 'DOMAIN-SUFFIX,googleusercontent.com,Googleplay'
+  - 'DOMAIN-SUFFIX,gstatic.com,Googleplay'
+  - 'DOMAIN-SUFFIX,accounts.google.com,Googleplay'
+  - 'DOMAIN-SUFFIX,myaccount.google.com,Googleplay'
+  - 'DOMAIN,www.google.com,Googleplay'
+  - 'DOMAIN,google.com,Googleplay'
+  - 'DOMAIN-SUFFIX,one.google.com,Googleplay'
+  - 'DOMAIN-SUFFIX,support.google.com,Googleplay'
+  - 'DOMAIN-SUFFIX,apps.google.com,Googleplay'
+  - 'DOMAIN-SUFFIX,business.google.com,Googleplay'
+  - 'DOMAIN-SUFFIX,ipapi.co,Googleplay'
+  - 'DOMAIN-SUFFIX,ip-api.com,Googleplay'
+  - 'DOMAIN-SUFFIX,api.ip.sb,Googleplay'
+  - 'DOMAIN-SUFFIX,ipinfo.io,Googleplay'
   # ==== 下载（不走谷歌，速度优先） ====
   - 'DOMAIN-SUFFIX,dl.google.com,Proxies'
   - 'DOMAIN-SUFFIX,clients2.google.com,Proxies'
@@ -934,97 +1165,12 @@ rules:
   - 'DOMAIN-SUFFIX,channel.gvt1.com,Proxies'
   - 'DOMAIN-SUFFIX,redirector.gvt1.com,Proxies'
   - 'DOMAIN-SUFFIX,gvt1.com,Proxies'
-  # ==== 谷歌 / Play 商店 / 付款信令（走 Googleplay 组，固定出口） ====
-  - 'DOMAIN-SUFFIX,one.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,play.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,play-fe.googleapis.com,Googleplay'
-  - 'DOMAIN-SUFFIX,play.googleapis.com,Googleplay'
-  - 'DOMAIN-SUFFIX,android.clients.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,accounts.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,myaccount.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,www.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,support.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,apps.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,business.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,maps.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,translate.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,plus.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,developers.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,chrome.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,meet.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,gmail.com,Googleplay'
-  - 'DOMAIN-SUFFIX,mail.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,calendar.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,drive.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,docs.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,photos.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,cloud.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,console.cloud.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,firebase.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,dialogflow.com,Googleplay'
-  - 'DOMAIN-SUFFIX,googleadservices.com,Googleplay'
-  - 'DOMAIN-SUFFIX,googlesyndication.com,Googleplay'
-  - 'DOMAIN-SUFFIX,google-analytics.com,Googleplay'
-  - 'DOMAIN-SUFFIX,google.com.hk,Googleplay'
-  - 'DOMAIN-SUFFIX,google.com.tw,Googleplay'
-  - 'DOMAIN-SUFFIX,google.com.sg,Googleplay'
-  - 'DOMAIN-SUFFIX,google.co.jp,Googleplay'
-  - 'DOMAIN-SUFFIX,google.co.uk,Googleplay'
-  - 'DOMAIN-SUFFIX,google.ca,Googleplay'
-  - 'DOMAIN-SUFFIX,google.de,Googleplay'
-  - 'DOMAIN-SUFFIX,google.fr,Googleplay'
-  - 'DOMAIN-SUFFIX,google.com.au,Googleplay'
-  - 'DOMAIN-SUFFIX,google.co.in,Googleplay'
-  - 'DOMAIN-SUFFIX,google.co.id,Googleplay'
-  - 'DOMAIN-SUFFIX,google.com.my,Googleplay'
-  - 'DOMAIN-SUFFIX,google.com.ph,Googleplay'
-  - 'DOMAIN-SUFFIX,google.com.pk,Googleplay'
-  - 'DOMAIN-SUFFIX,google.com.ng,Googleplay'
-  - 'DOMAIN-SUFFIX,google.com.eg,Googleplay'
-  - 'DOMAIN-SUFFIX,google.com.br,Googleplay'
-  - 'DOMAIN-SUFFIX,google.com.mx,Googleplay'
-  - 'DOMAIN-SUFFIX,google.co.kr,Googleplay'
-  - 'DOMAIN-SUFFIX,google.com.vn,Googleplay'
-  - 'DOMAIN-SUFFIX,google.co.th,Googleplay'
-  - 'DOMAIN,play-fe.googleapis.com,Googleplay'
-  - 'DOMAIN,play.googleapis.com,Googleplay'
-  - 'DOMAIN,play.google.com,Googleplay'
-  - 'DOMAIN,www.google.com,Googleplay'
-  - 'DOMAIN-SUFFIX,googleapis.com,Googleplay'
-  - 'DOMAIN-SUFFIX,googleusercontent.com,Googleplay'
-  - 'DOMAIN-SUFFIX,gstatic.com,Googleplay'
-  - 'DOMAIN-SUFFIX,google.dev,Googleplay'
-  - 'DOMAIN-SUFFIX,googletraveladservices.com,Googleplay'
-  - 'DOMAIN-SUFFIX,googletagmanager.com,Googleplay'
-  - 'DOMAIN-SUFFIX,googletagservices.com,Googleplay'
-  - 'DOMAIN-SUFFIX,googlecommerce.com,Googleplay'
-  - 'DOMAIN-SUFFIX,ggpht.com,Googleplay'
-  - 'DOMAIN-SUFFIX,gmail.com,Googleplay'
-  - 'DOMAIN-SUFFIX,blogspot.com,Googleplay'
-  - 'DOMAIN-SUFFIX,blogger.com,Googleplay'
-  - 'DOMAIN-KEYWORD,google,Googleplay'
-  # ==== 付款关键路径：直接阻断（必须放在 google 关键字规则之前，否则会被 Googleplay 兜住）====
-  # ==== 出口 IP 查询（给号商/验号用） ====
-  - 'DOMAIN-SUFFIX,ipapi.co,Googleplay'
-  - 'DOMAIN-SUFFIX,ip-api.com,Googleplay'
-  - 'DOMAIN-SUFFIX,api.ip.sb,Googleplay'
-  - 'DOMAIN-SUFFIX,ipinfo.io,Googleplay'
-  - 'DOMAIN-SUFFIX,ip.sb,Googleplay'
-  - 'DOMAIN-SUFFIX,ifconfig.me,Googleplay'
-  - 'DOMAIN-SUFFIX,ipip.net,Googleplay'
   # ==== 其他 ====
   - 'DOMAIN-KEYWORD,game,Proxies'
-  - 'DOMAIN-KEYWORD,googlevideo,Googleplay'
-  - 'DOMAIN-KEYWORD,youtube,Googleplay'
-  - 'DOMAIN-KEYWORD,ytimg,Googleplay'
+  - 'DOMAIN-KEYWORD,googlevideo,Proxies'
   - 'DOMAIN-KEYWORD,github,Proxies'
   - 'DOMAIN-SUFFIX,github.com,Proxies'
   - 'DOMAIN-KEYWORD,cn,DIRECT'
-  - 'DOMAIN-SUFFIX,cn,DIRECT'
   - 'DOMAIN-SUFFIX,baidu.com,DIRECT'
   - 'GEOIP,CN,DIRECT'
-  # ==== 付款关键路径阻断：节点变量/超时则直接失败，避免经别国出口报“地区错误” ====
-  # ==== 付款关键路径：直接阻断（不走任何国家出口）====
-  # 节点挂掉/超时会直接失败，而不是经别国出口被谷歌判为“地区错误”
   - 'MATCH,Proxies'
